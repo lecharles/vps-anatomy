@@ -501,3 +501,53 @@ is still owed, and the honest light work there is a soak-and-audit stamp —
 re-run the gates, re-check M2/G1, record the clock; no invented busywork.
 Then S32, S33 (Nov 25, mobile layout pass), the M2/G1 decision (Nov 25), G2 ·
 v0.6 (Nov 27).
+
+## Run — Nov 22 (sixteenth run; calendar buffer — the soak-and-audit stamp, exactly as planned, no burn)
+
+Today's own calendar row is **buffer** and the queue is one day AHEAD of it
+(S31, Monday's row, was burned Nov 21 by the written plan). Per the standing
+rule the run still owes its daily push, and per last run's note the honest
+work here is a soak-and-audit stamp — no slice was burned and none needed to
+be: nothing on the calendar was due.
+
+**Audit (trust nothing but code).** All stamped burns re-checked against the
+tree, not the ledger: S31's two halves are real — `GZipMiddleware,
+minimum_size=1024` in `backend/main.py` and an executable
+`scripts/bundle-report.sh` that passes its own budgets against the LIVE
+server right now (318.4 KB raw → 98.7 KB paid on first paint; JS 94.6 gz,
+CSS 4.1 gz — the report's numbers from this run, not yesterday's quote);
+S30's `?theme=` contract is in `useTheme.ts` and served `docs.html`; S29's
+`lesson-nav` is in `Lessons.tsx` and the bundle. The table matches git log
+row-for-row (the Nov 20 drift check re-run: no stamped burn lacks a table
+line, no table line lacks a reachable hash). **No new rows marked
+EVIDENCED**: a `scripts/` listing confirms no a11y checker predates a burn
+(S32), no mobile pass exists (S33), and `git tag` holds only `v0.4` — M2
+has not silently fired.
+
+**Soak clock (the point of a buffer day).** The `8093` session has run
+uninterrupted since Nov 21 05:35 PT — ~24h without a restart, scanner
+writing the whole time: healthz ok at 28.2s staleness, smoke's fresh-read
+check recorded 19 listeners, trends archive at 674 full hours. Suite 57
+green re-ran against this live state. Hygiene clean before and after this
+commit. Smoke 29/29, home 200. Nothing was touched to make those numbers —
+they are what a quiet day looks like, which is the only honest way to earn
+a soak day.
+
+**M2/G1 stay HELD, honestly**: re-checked this run — the suite turned 11
+days old today (started Nov 11 with S11a; needs 14) and
+`systemctl is-enabled vps-anatomy.service` still answers `not-found`
+(enable awaits one interactive root session; no passwordless sudo here).
+Earliest fire: Nov 25 — the same day the queue reaches S33, so the Nov 25
+run carries a gate decision plus a slice, as noted yesterday.
+
+**Gates**: hygiene clean; no backend/frontend changes — no restart, no
+build (the tree proves it: one docs file changed); smoke 29/29; home 200;
+suite 57 green; bundle-report within budget against the live server;
+scanner fresh.
+
+Queue head after this run: **S32** (Tue Nov 24 — scripted a11y check,
+reads the token table from CSS, zero tokens in the output), then S33 +
+the M2/G1 decision (Wed Nov 25), Thanksgiving buffer (Nov 26), G2 · v0.6
+(Nov 27). Tomorrow (Mon Nov 23) is S31's calendar row — already done and
+marked as such — so the Nov 23 run burns **S32 early**, holding the
+surplus at exactly one row per the Nov 19/20/21 discipline.
