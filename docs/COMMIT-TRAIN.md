@@ -55,6 +55,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Fri Nov 20 | S29 · prev/next lesson navigation | SHIPPED (burned early, Nov 19) | 48f375f | Nov 19 |
 | Sat Nov 21 | S30 · `?theme=` deep-link shared by site + docs | SHIPPED (burned early, Nov 20) | 302d380 | Nov 20 |
 | Mon Nov 23 | S31 · bundle size + gzip report; first optimization | SHIPPED (burned early, Nov 21) | e3a2e4c | Nov 21 |
+| Tue Nov 24 | S32 · automated a11y check script (no tokens) | SHIPPED (burned early, Nov 23) | c7352f9 | Nov 23 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -551,3 +552,54 @@ the M2/G1 decision (Wed Nov 25), Thanksgiving buffer (Nov 26), G2 · v0.6
 (Nov 27). Tomorrow (Mon Nov 23) is S31's calendar row — already done and
 marked as such — so the Nov 23 run burns **S32 early**, holding the
 surplus at exactly one row per the Nov 19/20/21 discipline.
+
+## Run — Nov 23 (seventeenth run; burn S32 early, surplus kept at one row)
+
+Queue head was **S32** (Tue Nov 24 — the scripted contrast check);
+today's own calendar row (S31, Mon Nov 23) had been burned Nov 21 and
+marked as such. Per the written plan the Nov 23 run burns S32 early,
+holding the surplus at exactly one row. One slice shipped.
+
+**S32** (`c7352f9`) is the S17a audit's method as code: a 75-pair WCAG
+grid measured from the token table the BROWSER receives — the CSS asset
+name live-read from the landing page, the same relative-luminance
+formula and tint-over-panel compositing the manual audit used — with a
+`--css` mode for server-less runs. Two honesty lessons inside the burn:
+first, the `--css` mode initially disagreed with the live mode (25
+phantom fails) because source tokens carry explanatory comments the
+minified bundle drops — comment stripping added, both modes now agree
+pair-for-pair; second, scripting the audit corrected the audit. The
+manual prose claimed every text token was measured on `code-bg`, but
+only `.kbd` paints that background and it always paints `text-bright` —
+the four hypothetical faint/muted pairs (4.35–4.49) were noise, not
+findings, and the grid was corrected to rendered reality. And the grid
+found a pair the human audit NEVER measured: `--primary-bright` as text
+on the primary tint (`.num-tag`, `.chip.port`, `.takeaway b`, the `.on`
+toggle states) sat at **4.35:1 in dark — a real AA fail predating the
+Nov 15 audit that survived every gate since**. The fix is exactly
+S17a's: one token moves — dark `--primary-bright` #7C74F2 → #877FF3
+(now 4.91 on the tint, 5.7–5.9 as links); light 5.11 and academic 5.19
+passed unchanged and stand untouched. Enforcement: smoke grows one
+check (29 → 30) that runs the audit against the served bundle every
+run — until CI exists (S18a), smoke IS the every-run home.
+
+**M2/G1 stay HELD, honestly**: re-checked this run — the suite is 12
+days old (started Nov 11 with S11a; needs 14) and `systemctl is-enabled
+vps-anatomy.service` still answers `not-found` (enable awaits one
+interactive root session). Earliest fire: Nov 25 — the same day the
+queue reaches S33, so that run carries a gate decision plus its row.
+
+**Gates**: hygiene clean at both commits; frontend changed — built via
+`npm run build`, deployed via `deploy-static`; no python touched, so no
+uvicorn restart (the 8093 session has run uninterrupted since Nov 21,
+healthz ok at 13.1s staleness, scanner writing); smoke 30/30 including
+the new live-audit check; home 200; suite 57 green; bundle-report
+within budget post-deploy (CSS gz 4.1 KB, first paint 98.7 KB).
+
+Queue head after this run: **S33** (Wed Nov 25 — mobile layout pass,
+375px) — which is also the earliest M2/G1 fire day. The Nov 24 calendar
+row (S32) is already done, so tomorrow owes no burn and only the daily
+push: either S33 burned early (the 19/20/21/23 pattern, surplus stays
+one row) or a light audit stamp like Nov 22's — decided by the queue
+state at run time, not by manufacturing busywork. Then Thanksgiving
+buffer (Nov 26) and G2 · v0.6 (Nov 27).
