@@ -116,6 +116,16 @@ else
   echo "FAIL bundle compressed on the wire (S31)"; fail=$((fail+1))
 fi
 
+# the scripted contrast audit (S32) must pass against the token table the
+# browser receives — the CSS is live-read inside the script itself, so this
+# check grades what ships, not what the repo claims. A token that passes in
+# source but not in the served bundle is not shipped.
+if python3 "$(dirname "$0")/contrast-check.py" "$BASE" >/dev/null 2>&1; then
+  echo "PASS served token table meets AA (S32)"; pass=$((pass+1))
+else
+  echo "FAIL served token table meets AA (S32)"; fail=$((fail+1))
+fi
+
 # sanity: a scan must have happened
 n=$(curl -fsS --max-time 5 "$BASE/api/services/" 2>/dev/null | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))' 2>/dev/null || echo 0)
 if [ "${n:-0}" -gt 0 ]; then echo "PASS scanner fresh ($n listeners recorded)"; pass=$((pass+1));

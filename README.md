@@ -121,6 +121,11 @@ To see what a visitor's browser actually downloads (raw vs gzip wire bytes,
 with budgets), run `bash scripts/bundle-report.sh` against the app. Static
 bodies over 1 KB are gzipped when the client asks for it.
 
+To re-run the contrast audit against what ships — every rendered token
+pair measured from the served CSS at WCAG AA bars — run
+`python3 scripts/contrast-check.py`; the method and its history live in
+`docs/CONTRAST-AUDIT.md`.
+
 To run the test suite:
 
 ```bash

@@ -49,5 +49,31 @@ headroom in all themes.
 ## Standing rule
 
 New text colors enter through the token block, not through one-off
-hex values. S32 turns this manual audit into a script that re-measures
-the pairs on every CI run.
+hex values.
+
+## S32: the audit, scripted
+
+`scripts/contrast-check.py` is this method as a gate: it reads the token
+table from the CSS the browser actually receives (asset name live-read
+from the landing page), computes the same relative-luminance ratios with
+the same tint compositing, and fails on any rendered pair below its bar.
+`--css FILE` measures a local stylesheet instead, for runs with no
+server. The check runs inside `scripts/smoke.sh` on every run, so a
+token that regresses fails the day's gates rather than waiting for a
+human to notice.
+
+Scripting the audit also corrected two things about the audit itself:
+
+1. **Scope, honestly.** The prose above claims every text token was
+   measured on `--code-bg`; only `.kbd` ever paints that background, and
+   it always paints `--text-bright` (15:1 in every theme). The grid is
+   now measured against rendered reality — the hypothetical
+   faint/muted-on-code-bg pairs sat at 4.35–4.49 and measure as noise.
+2. **One pair the manual audit never measured.** `--primary-bright` is
+   used as text on the primary tint all over the app (`.num-tag`,
+   `.chip.port`, `.takeaway b`, the `.on` toggle states). Measured:
+   4.35:1 in the dark theme — a fail hiding in plain sight for three
+   weeks. The token moved, exactly as in the table above: dark
+   `--primary-bright` #7C74F2 → #877FF3, now 4.91 on the tint and 5.7–5.9
+   as link text; light (5.11) and academic (5.19) passed unchanged and
+   stand untouched — a token that passes does not move.

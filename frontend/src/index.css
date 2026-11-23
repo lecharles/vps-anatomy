@@ -20,7 +20,7 @@
   --text-faint: #7C8089;   /* S17a: was #62666D — 3.3:1 on panel, failed AA for small text */
 
   --primary: #5E6AD2;        /* signal blue-violet: identity + interactive */
-  --primary-bright: #7C74F2;
+  --primary-bright: #877FF3;   /* S32: was #7C74F2 — 4.35:1 on the primary tint, the one rendered pair the manual audit never measured */
   --success: #4CB782;
   --danger: #EB5757;
   --warning: #F2C94C;
