@@ -132,6 +132,18 @@ a:hover { text-decoration: underline; }
 code, .mono { font-family: var(--font-mono); }
 ::selection { background: var(--primary-tint); }
 
+/* S33 — long-token guard. Host facts arrive at runtime as unbroken
+   strings — a hostname with no spaces, an IPv6 bind, a deep config path —
+   and one of them alone can be wider than a phone. Without this rule the
+   word refuses to break, the box grows past the viewport, and the whole
+   page scrolls sideways. With it, the word breaks inside its own box:
+   desktop lines never hit the limit (nothing is that wide there), so this
+   changes rendering only where the page would otherwise have broken. */
+.lede .mono, .pill .s, .kbd, .row .name, .row .detail, .card p.desc,
+.feed-item .f-desc, .feed-item .f-meta, footer.site .f-line {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Focus (S17b) ----------
    One visible-ring language for the whole app: :focus-visible only, so
    pointer clicks stay clean and keyboards always see where they are.
@@ -495,8 +507,34 @@ main.content { min-height: 60vh; padding-bottom: 8px; }
 .live-label { display: inline-flex; align-items: center; gap: 6px; font: 600 10px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--success); }
 .muted { color: var(--text-muted); }
 .faint { color: var(--text-faint); }
+/* S33 — wide charts scroll instead of shrinking to mush. Every SVG here
+   sizes itself to width:100% by nature, which at 375px means a 1000-unit
+   diagram squeezed to a third of its size: a 10px label lands at ~3.5px.
+   The components pass their natural width in via --tw (never hardcoded
+   in CSS); desktop keeps the exact old contract (100% capped at --tw),
+   phones get the designed pixel size inside a horizontal scroller.
+   .diagram already carries overflow-x:auto, so diagram-svg/seq ride it;
+   trend charts get their own .trend-scroll strip. */
+.trend-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.trend-svg { display: block; width: 100%; height: auto; max-width: var(--tw); margin: 0 auto; }
+.diagram-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
 @media (max-width: 640px) {
   .row { flex-wrap: wrap; }
   .row .name { min-width: 120px; }
   .hero h1 { font-size: 22px; }
+  /* S33 — the pass proper, measured at 375px */
+  .trend-svg, .diagram-svg { width: var(--tw); max-width: none; margin: 0; }
+  .seq { width: var(--tw); }
+  .wrap, .topbar-inner { padding-left: 14px; padding-right: 14px; }
+  .topbar-inner { gap: 10px; }
+  .hero { padding-top: 26px; }
+  .page-head { padding-top: 22px; }
+  .lesson { padding: 16px; }
+  .diagram { padding: 14px; }
+  .row, .feed-item { padding-left: 12px; padding-right: 12px; }
+  /* thumb-sized controls: ~33–36px tall, up from ~27–29 */
+  .nav-link { padding: 8px 10px; }
+  .theme-toggle button { padding: 8px 10px; }
+  .period-toggle button { padding: 7px 12px; }
+  .fchip, .search-clear { padding-top: 7px; padding-bottom: 7px; }
 }

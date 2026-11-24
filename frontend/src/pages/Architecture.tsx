@@ -163,7 +163,7 @@ export default function Architecture() {
       </div>
 
       <div className="diagram" style={{ marginTop: 18 }}>
-        <svg viewBox={`0 0 ${VBW} ${H}`} role="img" aria-label="Architecture tiers diagram" style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <svg className="diagram-svg" style={{ '--tw': `${VBW}px` } as React.CSSProperties} viewBox={`0 0 ${VBW} ${H}`} role="img" aria-label="Architecture tiers diagram">
           <defs>
             <marker id="arch-arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
               <path d="M0,0 L7,3 L0,6" style={{ fill: 'none', stroke: 'var(--text-faint)', strokeWidth: 1.2 }} />

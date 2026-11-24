@@ -13,7 +13,7 @@ honest inventory of everything the site knows.
 
 ## Stack
 
-- Frontend: React 19 + TypeScript + Vite, React Router. No component library; styles are semantic CSS custom properties (`frontend/src/index.css`) with three themes sharing one token contract.
+- Frontend: React 19 + TypeScript + Vite, React Router. No component library; styles are semantic CSS custom properties (`frontend/src/index.css`) with three themes sharing one token contract, and one mobile layout pass (640px breakpoint — at 375px long host tokens wrap in their boxes and wide SVG charts scroll at native size instead of shrinking to illegibility).
 - Backend: FastAPI + SQLAlchemy, SQLite.
 - Monitoring: an asyncio loop in the app's lifespan that re-scans every 30s and diffs successive states into a change log.
 

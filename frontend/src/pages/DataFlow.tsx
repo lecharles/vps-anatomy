@@ -34,7 +34,7 @@ export default function DataFlow() {
       </div>
 
       <div className="diagram" style={{ marginTop: 18 }}>
-        <svg className="seq" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Data flow sequence diagram">
+        <svg className="seq" style={{ '--tw': `${W}px` } as React.CSSProperties} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Data flow sequence diagram">
           <defs>
             <marker id="arr-call" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
               <path d="M0,0 L7,3 L0,6" style={{ fill: 'none', stroke: 'var(--primary-bright)', strokeWidth: 1.2 }} />

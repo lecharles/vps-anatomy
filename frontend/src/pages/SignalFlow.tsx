@@ -77,7 +77,7 @@ export default function SignalFlow() {
         <div className="diagram-sub" style={{ marginBottom: 12 }}>
           {hermesLive ? '● gateway is listening — this path is live right now' : 'scanning gateways…'}
         </div>
-        <svg viewBox={`0 0 ${VBW} 190`} role="img" aria-label="Signal flow pipeline" style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <svg className="diagram-svg" style={{ '--tw': `${VBW}px` } as React.CSSProperties} viewBox={`0 0 ${VBW} 190`} role="img" aria-label="Signal flow pipeline">
           <defs>
             <marker id="sig-arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
               <path d="M0,0 L7,3 L0,6" style={{ fill: 'none', stroke: 'var(--text-faint)', strokeWidth: 1.2 }} />

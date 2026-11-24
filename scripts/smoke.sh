@@ -126,6 +126,25 @@ else
   echo "FAIL served token table meets AA (S32)"; fail=$((fail+1))
 fi
 
+# the mobile layout pass (S33) must reach the browser in both files: the
+# live-read stylesheet carries the long-token guard, the 640px block, and
+# the natural-width contract (--tw), while the bundle carries the chart
+# scroll wrapper. Greps are pinned to the bytes the minifier SHIPS — it
+# rewrites `max-width: 640px` into the range syntax `(width<=640px)`, and
+# a pattern written in source syntax would false-FAIL (the S30 lesson).
+css=$(curl -fsS --max-time 5 "$BASE/" 2>/dev/null | grep -oE '/assets/index-[A-Za-z0-9_-]+\.css' | head -1)
+css_file=$(mktemp)
+trap 'rm -f "$docs_file" "$css_file" ${bundle_file:+"$bundle_file"}' EXIT
+if [ -n "$css" ] && curl -fsS --max-time 10 "$BASE$css" -o "$css_file" 2>/dev/null \
+   && grep -qF 'overflow-wrap:anywhere' "$css_file" \
+   && grep -qF '(width<=640px)' "$css_file" \
+   && grep -qF -- '--tw' "$css_file" \
+   && [ -n "$bundle_file" ] && grep -qF 'trend-scroll' "$bundle_file"; then
+  echo "PASS mobile pass shipped (S33: guard + media + scroll strip)"; pass=$((pass+1))
+else
+  echo "FAIL mobile pass shipped (S33)"; fail=$((fail+1))
+fi
+
 # sanity: a scan must have happened
 n=$(curl -fsS --max-time 5 "$BASE/api/services/" 2>/dev/null | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))' 2>/dev/null || echo 0)
 if [ "${n:-0}" -gt 0 ]; then echo "PASS scanner fresh ($n listeners recorded)"; pass=$((pass+1));

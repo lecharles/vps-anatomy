@@ -125,11 +125,16 @@ export default function TrendBars({
 
   return (
     <>
+      {/* S33: the svg carries its natural width in --tw; desktop scales to
+          100% capped at it (unchanged), phones render it full-size inside a
+          horizontal scroll strip instead of shrinking labels to ~4px. */}
+      <div className="trend-scroll">
       <svg
+        className="trend-svg"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={last ? `${label}. Latest hour: ${fmt(last.value as number)}.` : label}
-        style={{ display: 'block', width: '100%', height: 'auto', maxWidth: W, margin: '0 auto' }}
+        style={{ '--tw': `${W}px` } as React.CSSProperties}
       >
         <line x1={PAD_X} y1={baseY} x2={W - PAD_X} y2={baseY}
           style={{ stroke: 'var(--hairline-2)', strokeWidth: 1 }} />
@@ -177,6 +182,7 @@ export default function TrendBars({
           )
         })}
       </svg>
+      </div>
       {seriesName && (
         <div className="trend-legend">
           <span className="trend-legend-swatch" style={{ background: accent }} aria-hidden="true" />
