@@ -2,13 +2,12 @@
 
 Hard rule inherited from conftest: the suite is safe on the live host,
 so no test here ever opens a real socket. socket.create_connection is
-monkeypatched; the "timing" is scripted sleeps in ms. What is under
-test is the DESIGN: median beats mean, failure is a stated None gap,
-the port set is deduped and sorted, and the endpoint answers with the
-newest probe block only.
+monkeypatched; the "timing" is an injected fake clock advanced by the
+scripted per-attempt delays (no real sleeps — see script_delays). What
+is under test is the DESIGN: median beats mean, failure is a stated
+None gap, the port set is deduped and sorted, and the endpoint answers
+with the newest probe block only.
 """
-import time
-
 import pytest
 
 from core import latency
@@ -34,18 +33,29 @@ class FakeSock:
 
 
 def script_delays(monkeypatch, delays_ms, fail_times=()):
-    """create_connection sleeps delays_ms[i]; raises on listed attempts."""
+    """create_connection advances a fake clock by delays_ms[i]; raises on
+    listed attempts. probe_port's perf_counter is pinned to the SAME clock,
+    so every measured sample equals its scripted delay exactly. The first
+    version of this helper slept for real and let the scheduler write the
+    assertions' bounds: a 3 ms sleep overshooting to >3.0 under load failed
+    test_median_of_successes (the flake logged Nov 19, re-spotted Nov 24).
+    Timing design must be tested against a clock, not a coin flip."""
     calls = {"n": 0}
+    clock = {"ms": 0.0}
 
     def fake_connect(addr, timeout=None):
         i = calls["n"]
         calls["n"] += 1
         if i in fail_times:
             raise ConnectionRefusedError("no answer")
-        time.sleep(delays_ms[i] / 1000.0)
+        clock["ms"] += delays_ms[i]
         return FakeSock()
 
+    def fake_now():  # seconds, same unit perf_counter returns
+        return clock["ms"] / 1000.0
+
     monkeypatch.setattr(latency.socket, "create_connection", fake_connect)
+    monkeypatch.setattr(latency.time, "perf_counter", fake_now)
     return calls
 
 
