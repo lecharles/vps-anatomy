@@ -97,7 +97,7 @@ Unassigned days are buffer/soak. Weekends marked (light) are small work.
 | Sun Nov 22 | buffer |
 | Mon Nov 23 | S31 · bundle size + gzip report; first optimization — done (burned Nov 21, early) |
 | Tue Nov 24 | S32 · automated a11y check script (no tokens) — done (burned Nov 23, early) |
-| Wed Nov 25 | S33 · mobile layout pass (375px) |
+| Wed Nov 25 | S33 · mobile layout pass (375px) — done (burned Nov 24, early) |
 | Thu Nov 26 | Thanksgiving — buffer |
 | Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub |
 | Sat Nov 28 – Sun Nov 29 | buffer |

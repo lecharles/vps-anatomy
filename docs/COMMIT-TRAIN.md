@@ -56,6 +56,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Sat Nov 21 | S30 · `?theme=` deep-link shared by site + docs | SHIPPED (burned early, Nov 20) | 302d380 | Nov 20 |
 | Mon Nov 23 | S31 · bundle size + gzip report; first optimization | SHIPPED (burned early, Nov 21) | e3a2e4c | Nov 21 |
 | Tue Nov 24 | S32 · automated a11y check script (no tokens) | SHIPPED (burned early, Nov 23) | c7352f9 | Nov 23 |
+| Wed Nov 25 | S33 · mobile layout pass (375px) | SHIPPED (burned early, Nov 24) | 9ad71d8 | Nov 24 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -603,3 +604,79 @@ push: either S33 burned early (the 19/20/21/23 pattern, surplus stays
 one row) or a light audit stamp like Nov 22's — decided by the queue
 state at run time, not by manufacturing busywork. Then Thanksgiving
 buffer (Nov 26) and G2 · v0.6 (Nov 27).
+
+## Run — Nov 24 (eighteenth run; burn S33 early, surplus held at one row — and a "flake" finally read)
+
+Queue head was **S33** (Wed Nov 25 — mobile layout pass, 375px); today's
+own calendar row (S32) had been burned Nov 23 and marked as such. Per the
+Nov 23 note the choice — early burn vs audit stamp — was decided at run
+time: **S33 is real frontend work that tomorrow's gate-decision day
+shouldn't also carry**, so the 19/20/21/23 discipline applied: burn the
+next row, hold the surplus at exactly one. One slice shipped
+(**S33**, `9ad71d8`), plus a gate fixup (`3582f9c`, below), plus this
+stamp. **No new rows marked EVIDENCED**: the pre-burn audit re-confirmed
+Nov 22's finding — nothing covers a 375px pass; the stylesheet's only
+mobile rules were a 3-rule 640px stub from Oct, which this pass completes
+(the row stays SHIPPED, not EVIDENCED: a stub is not the slice).
+
+- **S33** (`9ad71d8`) fixes two real failures found by
+  reading the shipped code at phone width. (1) This site draws host facts
+  into prose at RUNTIME — hero hostname, pill IP, `.kbd` chips, config
+  paths — and the stylesheet had no word-breaking anywhere, so one
+  unbroken token wider than the viewport pushes the whole page sideways;
+  `overflow-wrap: anywhere` now guards exactly those slots, invisible on
+  desktop by construction (a word breaks only when its box is too small).
+  (2) The trend chart (828 units at 24h) and the three diagram SVGs
+  (~1000 units) shrank to a third of designed size at 375px — 10px labels
+  landing at ~3.5px; components now pass their natural width in via
+  `--tw` (the number lives in the code that computes it, never duplicated
+  in CSS), desktop keeps the old contract, phones get the designed pixel
+  size inside horizontal scroll strips. The 640px block also gained its
+  real pass: tighter gutters/padding, and tap targets lifted ~27–29px →
+  ~33–36px (stated honestly — no 44px claim). No color pair moves: S32's
+  live audit re-passes 75/75 unchanged. Smoke 30 → 31, grepping SERVED
+  bytes: the minifier rewrites `max-width: 640px` into range syntax
+  `(width<=640px)` — the S30 lesson (pin greps to shipped bytes) applied
+  before it could bite this time.
+
+**The Nov 19 "flake", read instead of re-run.** This morning's baseline
+suite failed `test_median_of_successes_is_the_published_number` — the
+exact test logged Nov 19 as a race that "passed on re-run twice". Root
+cause in `3582f9c`: the test helper slept for real (`time.sleep` of
+2.0/3.0/2.5 ms) while asserting absolute bounds `[2.0, 3.0]` on measured
+time — sleeps only overshoot, so under load the SCHEDULER wrote the
+test's bounds; a timing-design test was timing the process table. The fix
+injects a fake clock advanced by the scripted delays (no real sleeps at
+all), so the median equals its scripted value by construction: ten
+consecutive green suite runs after, and the test now measures the design
+decision its name claims. Same class as the Nov 21 smoke SIGPIPE bug: a
+gate that fails and passes is not flaky, it is unread.
+
+**M2/G1 stay HELD, honestly — re-checked this run**: `systemctl
+is-enabled vps-anatomy.service` still answers `not-found` (enable awaits
+one interactive root session; no passwordless sudo here), `git tag` holds
+only `v0.4`, and the suite turns 13 days old today — day 14 is **tomorrow
+(Nov 25), the scheduled decision day**. The train will not fire the gate
+on its own: the systemd half needs one of Carlos's interactive sessions,
+and the tests-only downgrade (the Nov 15 note's alternative) is Carlos's
+call to make in the ledger. Earliest tag remains Nov 25.
+
+**Soak clock**: the 8093 session is unbroken since Nov 21 05:35 PT —
+~74h through today's two deploys, exactly the static-only case: no python
+runtime touched (the fixup changes only `backend/tests/`, which the app
+never imports), scanner writing throughout (healthz 16.2s at stamp time,
+20 listeners, 721 full archived hours).
+
+**Gates**: hygiene clean at all three commits; `npm run build` (tsc -b)
+then `deploy-static`; smoke 30/30 baseline → 31/31 after S33 → 31/31
+after the fixup; suite 57 green ten times; home 200; bundle-report within
+budget (CSS gz 4.1 → 4.4 KB, first paint ~103 KB — inside every ceiling);
+no restart (nothing that ships changed at runtime).
+
+Queue head after this run: **the M2/G1 decision (Nov 25)** — no slice is
+owed that day (S33's row is already done), so the Nov 25 run carries the
+gate evaluation and a stamp, or burns **S18a** (Nov 30, GitHub Actions —
+the first CI row, root-free) early if the decision lands quickly; decided
+at run time, surplus stays one row, no manufactured busywork. Then
+Thanksgiving buffer (Nov 26), G2 · v0.6 (Nov 27 — note: M2 must fire or
+be explicitly held before v0.6, tags don't invert).
