@@ -32,7 +32,8 @@ Standing rules:
 - Unit: pytest fixtures over the scanner — S11a–c (Oct 21–23).
 - End-to-end: full user path in a real browser (load page, live data renders,
   theme switch, `/docs`). Carlos runs these manually against the staging URL;
-  a written E2E checklist lands with S18a (Nov 30) so CI can adopt it later.
+  the written E2E checklist landed with S18a → `docs/E2E-CHECKLIST.md`, so
+  CI can adopt it later.
 
 ## Day-by-day calendar
 
@@ -101,7 +102,7 @@ Unassigned days are buffer/soak. Weekends marked (light) are small work.
 | Thu Nov 26 | Thanksgiving — buffer |
 | Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub |
 | Sat Nov 28 – Sun Nov 29 | buffer |
-| Mon Nov 30 | S18a · GitHub Actions: typecheck + build + pytest |
+| Mon Nov 30 | S18a · GitHub Actions: typecheck + build + pytest — done (burned Nov 25, early) |
 
 ### December
 

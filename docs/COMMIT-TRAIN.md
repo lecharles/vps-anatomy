@@ -39,7 +39,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Tue Nov 3 | S15b · guide code excerpts (machine, ss, modules, diff) | SHIPPED | 5ab6579 | Nov 14 |
 | Wed Nov 4 | S15c · guide review + linked from Lesson 3 | SHIPPED | 1d733a8 | Nov 15 |
 | Thu Nov 5 | S16a · Changes feed filter chips (type · entity) | SHIPPED | 818ce6c | Nov 15 |
-| Fri Nov 6 | **G1 · Trust soak checkpoint** | HELD — not burnable: unit enable awaits root; test suite age 5d < 2wk as of Nov 16 | — | Nov 15 |
+| Fri Nov 6 | **G1 · Trust soak checkpoint** | HELD — decision day Nov 25: tests half now TRUE (suite 14 days old, 57 green); systemd half 0d of 14 — the unit was never enabled, so its soak clock never started; tests-only downgrade is Carlos's call | — | Nov 25 |
 | Sat Nov 7 (light) | S16b · change events link to affected module pages | SHIPPED | 441a10b | Nov 15 |
 | Sun Nov 8 (light) | S17a · contrast audit: tokens vs AA in all three themes | SHIPPED | d8307c0 | Nov 15 |
 | Mon Nov 9 | S17b · focus rings + keyboard nav between lessons | SHIPPED | 23f3254 | Nov 16 |
@@ -47,7 +47,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Wed Nov 11 | S22 · Lesson 5 refresh with probe + trends data cited | SHIPPED | 5e7a4e6 | Nov 16 |
 | Thu Nov 12 | S23 · Architecture tier live counts (services/modules per tier) | SHIPPED | 44f3bb0 | Nov 16 |
 | Fri Nov 13 | S24 · module detail mini-sparkline per resident | SHIPPED | 2644a73 | Nov 17 |
-| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1: suite is 6 days old (needs 14), systemd enable still awaits one interactive root session; fires when they're true | — | Nov 17 |
+| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1; tests half true since Nov 25, root session outstanding. Tags the day Carlos records the downgrade; otherwise 14 days after a real enable (~Dec 9 earliest) | — | Nov 25 |
 | Mon Nov 16 | S25 · docs audit: README claims vs behavior, fix deltas | SHIPPED | ff009d2 | Nov 17 |
 | Tue Nov 17 | S26 · OpenAPI cleanup: examples per endpoint | SHIPPED | e27fd2c | Nov 17 |
 | Wed Nov 18 | S27 · trends CSV export endpoint | SHIPPED | 076aa2e | Nov 18 |
@@ -57,6 +57,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Mon Nov 23 | S31 · bundle size + gzip report; first optimization | SHIPPED (burned early, Nov 21) | e3a2e4c | Nov 21 |
 | Tue Nov 24 | S32 · automated a11y check script (no tokens) | SHIPPED (burned early, Nov 23) | c7352f9 | Nov 23 |
 | Wed Nov 25 | S33 · mobile layout pass (375px) | SHIPPED (burned early, Nov 24) | 9ad71d8 | Nov 24 |
+| Mon Nov 30 | S18a · GitHub Actions: typecheck + build + pytest | SHIPPED (burned early, Nov 25) | 1bfebb5 | Nov 25 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -680,3 +681,90 @@ the first CI row, root-free) early if the decision lands quickly; decided
 at run time, surplus stays one row, no manufactured busywork. Then
 Thanksgiving buffer (Nov 26), G2 · v0.6 (Nov 27 — note: M2 must fire or
 be explicitly held before v0.6, tags don't invert).
+
+
+## Run — Nov 25 (nineteenth run; the gate decision — HELD honestly — and S18a burned early, first CI green)
+
+Today's own calendar row (S33) had been burned Nov 24, so today's real
+calendar item was the **M2/G1 decision** — the earliest fire date every run
+since Nov 15 has been logging. The decision was evaluated against code and
+the host, not against the ledger:
+
+- **Tests half: TRUE as of today.** The suite was born Nov 11 (`7ad47a7`),
+  so today is day 14 of 14. Re-ran today: 57 passed in 1.28s, deterministic
+  since `3582f9c` (fake clock, no sleeps) — and the soak is honest: the two
+  flake reports (Nov 19, Nov 21) were root-caused rather than re-run away.
+- **systemd half: still false — and worse than false, it never started.**
+  `systemctl is-enabled vps-anatomy.service` re-checked today: `not-found`.
+  The unit has never been installed or enabled (no passwordless sudo; one
+  interactive root session outstanding), so its two-week soak clock reads
+  0d of 14 no matter what the calendar says. G1's literal terms — "2 weeks
+  of systemd + tests holding" — cannot be true before ~Dec 9 even if root
+  enables tomorrow.
+- **The train did not fire itself.** The Nov 15 note's second path was
+  "downgraded by Carlos to 'tests-only soak' once the suite reaches 14
+  days (Nov 25)", and the Nov 24 note assigned that call to Carlos in the
+  ledger. No such line exists in the tree; self-declaring one's own
+  precondition met is the exact fake the rules forbid. **M2/G1 stay HELD.**
+  The decision is now one line deep on Carlos's side: record the
+  tests-only downgrade and the next run tags `v0.5` the same day; or one
+  root enable starts a real systemd soak whose honest clock runs 14 days
+  from the enable (~Dec 9 tag).
+- **G2 (Nov 27) depends on this call**: tags don't invert — v0.6 cannot
+  rise before v0.5. Unless Carlos's line lands first, the Nov 27 run holds
+  G2 too, and says so.
+
+Per the Nov 24 written plan — "burns S18a early if the decision lands
+quickly; decided at run time" — the evaluation landed in one read (the
+evidence is unambiguous), and the calendar owes no real slice Nov 26–29
+(Thanksgiving buffer, the blocked gate, two more buffer days), so **S18a**
+burned early (`1bfebb5`):
+
+- **S18a**: GitHub Actions is live — two jobs, every push and PR. Backend:
+  python 3.12, both requirements files, then one bare `python -m pytest` —
+  the suite that never needed this server (S11a: in-memory SQLite,
+  TestClient without lifespan) now proves itself on a clean machine that
+  has never seen this deployment. Frontend: node 22, `npm ci`
+  (lockfile-exact — an install that drifts is a build that lies), then
+  `npm run build` = `tsc -b` then `vite build`: the typecheck IS the
+  build, so CI can never pass on a bundle the repo can no longer produce.
+  `permissions: contents: read`; concurrency cancels superseded pushes.
+  Deliberately not here: the hygiene gate — that is S18b's row (Dec 1),
+  one slice per slice — and anything touching the live host.
+- **First-run proof**: run #1 on GitHub for `1bfebb5` concluded **success,
+  both jobs** — backend `Test suite → success`, frontend
+  `Typecheck + build → success` — read from the repo's public API this run
+  (no token, no assumption). The 57 tests that took 14 days to soak on the
+  host now take 1.3s on a stranger's machine, and agree.
+- **The E2E checklist lands** as the Testing section promised:
+  `docs/E2E-CHECKLIST.md` — seven sections of single-action/observable-
+  answer boxes over what actually ships (first load, live-number honesty
+  incl. sparkline gaps and stated probe gaps, the S30 theme contract incl.
+  the side-tab clobber case, keyboard/landmarks, search-aware nav, S33 at
+  375px, S31's wire bytes), naming no host, provider, or non-local port,
+  and closing with the adoption rule for a future browser job: assert
+  against served bytes, never the source file.
+
+ROADMAP ticks S18a's row and points the Testing bullet at the checklist
+that now exists.
+
+**Soak clock**: the 8093 session is unbroken since Nov 21 05:35 PT — ~96h
+at stamp time; healthz ok (last scan 16s prior), 17 listeners recorded,
+736 trend hours archived (721 full at smoke time).
+
+**Gates**: hygiene clean at both commits; the run touched no runtime code
+(workflow YAML, two docs files, ROADMAP, ledger) — verified before commit
+rather than hoped for: YAML parses to exactly the intended jobs/steps,
+`npm run build` green on this tree with unchanged asset hashes, suite 57.
+No restart, no redeploy needed; smoke 31/31; home 200; CI itself is the
+newest gate and it is green.
+
+Queue head after this run: **everything through Nov 30 is burned or in
+flight** — the train sits five calendar rows ahead, but only because the
+interim rows are buffers and one gate that waits on a human, not on work.
+Next real slice: **S18b** (Dec 1 — hygiene into CI; with `ci.yml` existing
+it is a small honest diff, not a ceremony). Next run (Sat Nov 26,
+Thanksgiving buffer): daily push = soak-and-audit stamp; re-check
+`systemctl` + `git tag` against the host, watch the ledger for Carlos's
+M2/G1 line — if it is there, `v0.5` gets tagged and pushed that same run;
+no manufactured busywork.
