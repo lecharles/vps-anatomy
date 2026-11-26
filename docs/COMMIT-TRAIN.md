@@ -768,3 +768,53 @@ Thanksgiving buffer): daily push = soak-and-audit stamp; re-check
 `systemctl` + `git tag` against the host, watch the ledger for Carlos's
 M2/G1 line — if it is there, `v0.5` gets tagged and pushed that same run;
 no manufactured busywork.
+
+## Run — Nov 26 (twentieth run; Thanksgiving buffer — the soak-and-audit stamp, exactly as planned, no burn)
+
+The calendar's row for today is "Thanksgiving — buffer", and the Nov 25
+plan named the day's real work: a stamp that re-proves the stamped burns
+against code, re-checks the two host facts the held gate rests on, and
+waits honestly. Executed as written; **the daily push is this stamp and
+nothing invented**.
+
+- **M2/G1: still HELD, and the wait is still Carlos-shaped.** `git log`
+  since `ad5559d` is empty (local main == origin/main at run start), so
+  the tests-only downgrade line does not exist in the tree; self-declaring
+  a precondition met remains forbidden. Host re-check, not memory:
+  `systemctl is-enabled` still answers **not-found** (unit inactive) — the
+  systemd half reads 0d of 14, and the honest tag list is still **v0.4
+  only**, so `v0.5` was NOT pushed today. Suite clock: born Nov 11, day 15
+  of 14 — 57 green in 0.96s against the live tree, re-run this morning.
+  Earliest honest v0.5 under G1's literal terms stays ~Dec 9 (root enable
+  + 14 real soak days); with a downgrade line it is next-day. **G2
+  (tomorrow, Nov 27) inherits the hold**: tags don't invert, so unless the
+  line lands before that run, Nov 27 stamps the hold and ships no v0.6.
+- **Audit re-proved every stamped burn against code, not ledger**: S18a —
+  `.github/workflows/ci.yml` parses to exactly the two recorded jobs
+  (`backend`, `frontend`) and the recorded steps, and GitHub's public API
+  shows both jobs **success on current HEAD** (`ad5559d`), so CI covers
+  every commit since including the CI commit itself; `docs/E2E-CHECKLIST.md`
+  on disk; S31 — `GZipMiddleware` live in `backend/main.py` and
+  `bundle-report.sh` present; S32 — `contrast-check.py` present and its
+  live audit still passing as smoke's check 30; S33 — the mobile pass
+  still holds on served bytes (smoke pins the minifier range syntax);
+  S30/S29 — `theme=` in `useTheme.ts`, prev/next in `Lessons.tsx`, the
+  `--tw`/word-break guards in the stylesheet (6 hits). **No new EVIDENCED
+  rows**: nothing shipped ahead of its stamp, table-vs-log drift clean.
+- **Soak clock recorded honestly**: the 8093 session is unbroken since
+  Nov 21 05:35 PT — ~120h at stamp time; healthz ok (last scan 18.5s
+  prior), 16 listeners recorded this pass, 760 trend hours archived (up
+  24 vs yesterday — the daily rollup folded a clean day; archive max is
+  the last closed hour, the open hour served fresh from raw by design),
+  357 change events, scanner cadence steady in the tmux log.
+- **Gates**: hygiene clean before and after; suite 57; smoke 31/31; home
+  200; no runtime code touched (this is a docs commit) — no build, no
+  restart; the serving session is the same untouched one the stamp
+  measures.
+
+Queue head: **through Nov 30 burned**, five rows ahead of today, the lead
+composed entirely of buffers and the one human-blocked gate. Next real
+slice: **S18b** (Dec 1 — hygiene into CI). Next run (Fri Nov 27, G2 row):
+re-check `systemctl` + `git tag` + the ledger for Carlos's line — if the
+downgrade landed, tag `v0.5`, then judge v0.6 against G2's own terms the
+same run; if not, stamp the hold again, no manufactured work.
