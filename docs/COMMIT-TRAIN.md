@@ -58,6 +58,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Tue Nov 24 | S32 · automated a11y check script (no tokens) | SHIPPED (burned early, Nov 23) | c7352f9 | Nov 23 |
 | Wed Nov 25 | S33 · mobile layout pass (375px) | SHIPPED (burned early, Nov 24) | 9ad71d8 | Nov 24 |
 | Mon Nov 30 | S18a · GitHub Actions: typecheck + build + pytest | SHIPPED (burned early, Nov 25) | 1bfebb5 | Nov 25 |
+| Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub | PARTIAL — stub SHIPPED (`docs/RELEASE-NOTES.md`); tag HELD: v0.5 must precede (tags don't invert), owner's downgrade line still absent from the tree, systemd half re-checked 0d of 14 today | 359c6c1 | Nov 27 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -818,3 +819,53 @@ slice: **S18b** (Dec 1 — hygiene into CI). Next run (Fri Nov 27, G2 row):
 re-check `systemctl` + `git tag` + the ledger for Carlos's line — if the
 downgrade landed, tag `v0.5`, then judge v0.6 against G2's own terms the
 same run; if not, stamp the hold again, no manufactured work.
+
+## Run — Nov 27 (twenty-first run; G2 day — the stub ships, the tag holds, and both facts are stated in the same file)
+
+Today's calendar row was "**G2 · tag v0.6 (Depth complete)** + release notes
+stub", and the row splits cleanly: a gate the host decides, and a document
+the train can actually write. Executed exactly that way.
+
+- **G2 tag: HELD, per the Nov 26 plan, re-checked not remembered.** The
+  owner's tests-only downgrade line still does not exist in the tree —
+  every "Carlos/downgrade" grep hit is a note *awaiting* the decision, and
+  zero commits landed since `c71765f`; `systemctl is-enabled` still answers
+  **not-found** (the systemd half reads 0d of 14, unchanged); `git tag`
+  still lists **v0.4 only**. Tags don't invert — v0.6 cannot rise before
+  v0.5 — so no tag was pushed today, and the suite clock (day 16 of 14,
+  57 green re-run this morning) changes nothing about the half that never
+  started. The hold is the plan executing, not the train stalling on itself.
+- **The ungated half shipped**: `docs/RELEASE-NOTES.md` (`359c6c1`) — the
+  Depth milestone's words, written down *before* any tag can carry them.
+  The file leads with the only honest status line (one tag exists: v0.4),
+  walks what Depth delivered with every claim pointing at a burned, hashed
+  slice, states the v0.5 hold in terms of the clock that gates it (owner's
+  recorded decision, or 14 real days after an enable), and says out loud
+  that v0.6 waits on v0.5 as a property of git, not a preference. It
+  credits CI to the Bar milestone where it belongs and claims no release
+  the host cannot show. README points at the notes; ROADMAP's Nov 27 row
+  is ticked stub-shipped/tag-HELD in one edit. When v0.5 finally fires,
+  the v0.6 release body is already drafted.
+- **Audit: zero drift.** `git diff c71765f..HEAD` across backend,
+  frontend, scripts, and `.github` is empty — no runtime code has moved
+  since yesterday's full audit, so the spot-proves below are confirmations,
+  not first reads: ci.yml, E2E checklist, contrast-check.py,
+  bundle-report.sh all on disk; GZipMiddleware still in `main.py`; the
+  theme contract still in `useTheme.ts`. **No new EVIDENCED rows** —
+  nothing shipped ahead of its stamp; the table now matches the log
+  (the G2 row was missing from the table until today and is added in this
+  stamp).
+- **Soak clock recorded honestly**: 8093 unbroken since Nov 21 05:35 PT —
+  ~144h at stamp time; healthz ok (last scan 0.3s prior), 18 listeners
+  recorded this pass, 784 trend hours archived (exactly +24 vs yesterday —
+  the daily rollup folded another clean day), 388 change events (+31).
+
+**Gates**: hygiene clean before and after both commits; suite 57; smoke
+31/31; home 200. Docs-only run — no build, no restart; the serving session
+is the same untouched one the stamp measures.
+
+Queue head: **through Nov 30 burned**, and today's row closed as far as the
+host allows. Next real slice: **S18b** (Dec 1 — hygiene into CI). Next runs
+(Nov 28–29, buffer): soak-and-audit stamps; keep watching for the owner's
+M2/G1 line — the run that sees it tags `v0.5` the same morning, then judges
+v0.6 against G2's own terms with the release body already drafted.
