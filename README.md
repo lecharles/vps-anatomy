@@ -126,6 +126,9 @@ pair measured from the served CSS at WCAG AA bars — run
 `python3 scripts/contrast-check.py`; the method and its history live in
 `docs/CONTRAST-AUDIT.md`.
 
+Release state lives in `docs/RELEASE-NOTES.md`: what is actually tagged,
+what is drafted, and which honest clock each pending tag waits on.
+
 To run the test suite:
 
 ```bash

@@ -100,7 +100,7 @@ Unassigned days are buffer/soak. Weekends marked (light) are small work.
 | Tue Nov 24 | S32 · automated a11y check script (no tokens) — done (burned Nov 23, early) |
 | Wed Nov 25 | S33 · mobile layout pass (375px) — done (burned Nov 24, early) |
 | Thu Nov 26 | Thanksgiving — buffer |
-| Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub |
+| Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub — stub shipped (`docs/RELEASE-NOTES.md`); tag HELD behind v0.5 (stamped Nov 27) |
 | Sat Nov 28 – Sun Nov 29 | buffer |
 | Mon Nov 30 | S18a · GitHub Actions: typecheck + build + pytest — done (burned Nov 25, early) |
 
