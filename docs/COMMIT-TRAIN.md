@@ -869,3 +869,44 @@ host allows. Next real slice: **S18b** (Dec 1 — hygiene into CI). Next runs
 (Nov 28–29, buffer): soak-and-audit stamps; keep watching for the owner's
 M2/G1 line — the run that sees it tags `v0.5` the same morning, then judges
 v0.6 against G2's own terms with the release body already drafted.
+
+## Run — Nov 28 (twenty-second run; buffer day — the quiet stamp, nothing invented)
+
+Today's calendar row is "Sat Nov 28 – Sun Nov 29 | buffer" and the queue
+head (burned through Nov 30) sits three rows ahead of the date. The day's
+push is this stamp, and every word in it is a read executed today, not a
+copy of yesterday's:
+
+- **M2/G1: HELD, re-checked against the host.** The tree is unchanged since
+  yesterday's `45644fa` — zero commits, `git diff 45644fa..HEAD` across
+  backend/frontend/scripts/.github empty — so the Nov 27 audit remains the
+  live audit. Still no owner line: every grep hit for the downgrade is a
+  note *awaiting* the decision (including the quoted future wording), and
+  no recorded decision exists in any tracked file. `systemctl is-enabled`
+  still answers **not-found** — the systemd half reads 0d of 14, unchanged
+  for 17 days of calendar. `git tag` still lists **v0.4 only**. The suite
+  half is day 17 of 14 (57 green re-run today against the live tree, 1.9s).
+  Consequence unchanged: no v0.5, and no v0.6 either — tags don't invert.
+- **No new EVIDENCED rows.** Table vs git-log agreement re-checked: every
+  stamped row has its hash on disk, and nothing shipped ahead of its
+  stamp because nothing shipped at all since yesterday.
+- **Soak clock recorded honestly**: 8093 unbroken since Nov 21 05:35 PT —
+  ~168h at stamp time; healthz ok (last scan 18.4s prior), 18 listeners on
+  the latest pass, 808 trend hours (+24 exactly vs yesterday — the daily
+  rollup folded another clean day; archive max is the last closed hour by
+  design), 404 change events (+16).
+- **CI still covering HEAD**: the repo's public API shows both jobs
+  **success** on `45644fa` and on every commit since S18a was born, so the
+  green base S18b (Dec 1, hygiene into CI) stands on is verified, not
+  assumed.
+
+**Gates**: hygiene clean before and after this commit; suite 57; smoke
+31/31; home 200. Docs-only run — no build, no restart; the serving session
+is the same untouched one the stamp measures.
+
+Queue head: **through Nov 30 burned**; today's buffer row stamped. Next
+real slice: **S18b** (Dec 1 — hygiene gate into CI). Tomorrow (Nov 29,
+second buffer row): one more quiet stamp — same three reads (the line, the
+unit, the tag). If the owner's line is there, that run tags `v0.5` the same
+morning and judges v0.6 against G2's own terms with the release body
+already drafted in `docs/RELEASE-NOTES.md`.
