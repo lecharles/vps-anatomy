@@ -59,6 +59,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Wed Nov 25 | S33 · mobile layout pass (375px) | SHIPPED (burned early, Nov 24) | 9ad71d8 | Nov 24 |
 | Mon Nov 30 | S18a · GitHub Actions: typecheck + build + pytest | SHIPPED (burned early, Nov 25) | 1bfebb5 | Nov 25 |
 | Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub | PARTIAL — stub SHIPPED (`docs/RELEASE-NOTES.md`); tag HELD: v0.5 must precede (tags don't invert), owner's downgrade line still absent from the tree, systemd half re-checked 0d of 14 today | 359c6c1 | Nov 27 |
+| Tue Dec 1 | S18b · CI runs hygiene gate on every push | SHIPPED (burned early, Nov 30) — proven live: all three jobs green on the burn commit itself | d7ab203 | Nov 30 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -949,3 +950,43 @@ calendar row S18a is already burned early, so a light run — an audit-and-watch
 same three reads. The run that finds the owner's line tags `v0.5` the same morning and
 judges v0.6 against G2's own terms with the release body already drafted in
 `docs/RELEASE-NOTES.md`.
+
+## Run — Nov 30 (twenty-fourth run; light run that burned one — S18b lands early and proves itself)
+
+Today's calendar row (Mon Nov 30, S18a) has been burned early since Nov 25, so the queue
+stood exactly at the date: a light run by plan — one real slice, no surplus. It burned
+**S18b** (Dec 1 row, `d7ab203`): the hygiene job joins CI as the first job of the
+workflow — plain checkout plus `bash scripts/hygiene.sh`, the same file
+`daily-train.sh` runs on the live host, so gate and guard are one script and cannot
+drift. The slice is proven the way a CI slice can only be proven: after the push,
+GitHub ran **all three jobs — hygiene, backend, frontend — success on `d7ab203`
+itself**. The gate now fails a bad push on GitHub even if it slips a local staging
+check. ROADMAP ticks the Dec 1 row (burned Nov 30, early); the table gains the S18b row.
+
+- **The three reads, executed again against the host.** The owner's tests-only downgrade
+  line is still absent from the tree (every grep hit remains wording *awaiting* the
+  decision — none records it); `systemctl is-enabled` still answers **not-found**, so the
+  systemd half reads **0d of 14** while the suite clock stands at day 19 of 14 (57 green
+  re-run today, 1.30s); `git tag` still lists **v0.4 only** — v0.5 HELD, v0.6 HELD behind
+  it, tags don't invert, still one human line from firing.
+- **No new EVIDENCED rows.** Nothing else shipped ahead of its stamp; table vs git-log
+  agreement re-checked. Zero runtime drift before today's burn: `git diff 1bfebb5..HEAD`
+  across backend/frontend/scripts/.github was empty, so the Nov 26 full audit remains
+  the live audit — and today's own diff inside those paths is exactly S18b, nothing more.
+- **Soak clock recorded honestly**: 8093 unbroken since Nov 21 05:35 PT — ~216h at stamp
+  time; healthz ok with the scanner cadence healthy (last scan 20.3s prior); 22 listeners
+  on the latest pass (18 at yesterday's stamp — the host opened four sockets, count only,
+  no inventory here); 856 trend hours (+24 exactly vs yesterday — the rollup folded
+  another clean day); 408 change events (+2, another quiet day stated as such).
+
+**Gates**: hygiene clean at both commits (before staging and after); suite 57 green;
+smoke 31/31; home 200. No backend or frontend code touched by S18b — no build, no
+restart; the serving session is the same untouched one the stamp measures.
+
+Queue head: **through Dec 1 burned**, one row ahead of the date again. Next real slice:
+**S18c** (Dec 2 — CI green + status badge in README). Tomorrow (Dec 1) is S18b's own
+calendar date and already burned, so: light run; if CI is green on HEAD (it is, three
+jobs, since this morning's push) the badge row itself is a two-line README change whose
+honesty the ledger has just measured — candidate to burn early, judged against the tree
+that morning, not against this sentence. The run that finds the owner's line still tags
+`v0.5` the same morning and judges v0.6 against G2's own drafted terms.
