@@ -10,8 +10,11 @@
 # build): the typecheck IS the build, so CI cannot pass on a bundle the
 # repo can no longer produce.
 #
-# S18b adds the hygiene gate here. Until then scripts/daily-train.sh is
-# what guards the live host, and this file guards every clone.
+# The hygiene job (S18b) is the public-artifact gate itself — the exact
+# script daily-train.sh runs before staging on the live host, now also
+# run on every push and PR. A secret or host fact that slips past a
+# local run cannot go green on GitHub: the gate and the guard are the
+# same file, so the two can never drift apart.
 name: CI
 
 on:
@@ -27,6 +30,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The gate scans the checked-out index with git grep --cached, so
+      # a plain checkout is the whole install — no dependencies, no
+      # build. If this job fails, nothing else gets to be green.
+      - name: Public-artifact hygiene gate
+        run: bash scripts/hygiene.sh
+
   backend:
     runs-on: ubuntu-latest
     steps:
