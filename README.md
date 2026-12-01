@@ -1,5 +1,7 @@
 # VPS Anatomy
 
+[![CI](https://github.com/lecharles/vps-anatomy/actions/workflows/ci.yml/badge.svg)](https://github.com/lecharles/vps-anatomy/actions/workflows/ci.yml)
+
 A self-observing educational app for a live AI-agent server. A background
 scanner reads the server every 30 seconds — core count, total RAM, disk
 usage, uptime, TCP listeners, resident processes — and stores each scan in
