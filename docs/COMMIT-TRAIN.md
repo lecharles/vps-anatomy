@@ -60,6 +60,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Mon Nov 30 | S18a · GitHub Actions: typecheck + build + pytest | SHIPPED (burned early, Nov 25) | 1bfebb5 | Nov 25 |
 | Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub | PARTIAL — stub SHIPPED (`docs/RELEASE-NOTES.md`); tag HELD: v0.5 must precede (tags don't invert), owner's downgrade line still absent from the tree, systemd half re-checked 0d of 14 today | 359c6c1 | Nov 27 |
 | Tue Dec 1 | S18b · CI runs hygiene gate on every push | SHIPPED (burned early, Nov 30) — proven live: all three jobs green on the burn commit itself | d7ab203 | Nov 30 |
+| Wed Dec 2 | S18c · CI green + status badge in README | SHIPPED (burned early, Dec 1) — premise measured first: three check-runs success on HEAD, badge URL fetched live (200, "CI - passing") before the two lines were committed | f687cc2 | Dec 1 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -990,3 +991,45 @@ jobs, since this morning's push) the badge row itself is a two-line README chang
 honesty the ledger has just measured — candidate to burn early, judged against the tree
 that morning, not against this sentence. The run that finds the owner's line still tags
 `v0.5` the same morning and judges v0.6 against G2's own drafted terms.
+
+## Run — Dec 1 (twenty-fifth run; light run that burned one — S18c lands early on a measured premise)
+
+Today's calendar row (Tue Dec 1, S18b) has been burned early since Nov 30, so the queue
+stood one row ahead again: a light run by yesterday's own plan — the sentence written on
+Nov 30 named S18c as the early-burn candidate "judged against the tree that morning, not
+against this sentence." Judged, then burned: **S18c** (Dec 2 row, `f687cc2`), the CI status
+badge under the README title. The slice's premise is "CI green," so the green was measured
+before the badge was written — GitHub's check-run API shows **hygiene, backend, frontend
+all success on HEAD `d350c29`**, and the badge URL itself was fetched before staging: HTTP
+200 rendering "CI - passing." A two-line README change whose every claim is a fetched fact.
+ROADMAP ticks the Dec 2 row (burned Dec 1, early); the table gains the S18c row with the
+proof attached.
+
+- **The three reads, executed again against the host.** The owner's tests-only downgrade
+  line is still absent from the tree (every grep hit remains wording *awaiting* the
+  decision — none records it); `systemctl is-enabled` still answers **not-found**, so the
+  systemd half reads **0d of 14** while the suite clock stands at day 20 of 14 (57 green
+  re-run today, 1.10s); `git tag` still lists **v0.4 only** — v0.5 HELD, v0.6 HELD behind
+  it, tags don't invert, still one human line from firing.
+- **No new EVIDENCED rows beyond the burn itself.** S18c was stamped today, not ahead of a
+  stamp; nothing else shipped ahead of its stamp. Table vs git-log agreement re-checked.
+  Zero runtime drift: `git diff d350c29..HEAD` across backend/frontend/scripts/.github is
+  empty before today's two-line README commit and untouched by it — the Nov 26 full audit
+  remains the live audit.
+- **Soak clock recorded honestly**: 8093 unbroken since Nov 21 05:35 PT — ~240h at stamp
+  time; healthz ok with the scanner cadence healthy (last scan 13.0s prior); 22 listeners
+  on the latest pass (+0 vs yesterday — count only, no inventory here); 880 trend hours
+  (+24 exactly vs yesterday — the rollup folded another clean day); 412 change events
+  (+4, another quiet day stated as such).
+
+**Gates**: hygiene clean before and after the commit; suite 57 green; smoke 31/31; home
+200. README and docs only — no build, no restart; the serving session is the same
+untouched one the stamp measures.
+
+Queue head: **through Dec 2 burned**, one row ahead of the date. Next real slice: **S19a**
+(Dec 3 — README screenshots, VPS / Light / Academic). Tomorrow (Dec 2) is S18c's own
+calendar date and already burned, so: light run — same three reads, and judge S19a against
+the tree that morning: screenshots are real captures, not placeholders, so it burns only
+if the capture path is honest to run without inventing anything. The run that finds the
+owner's line still tags `v0.5` the same morning and judges v0.6 against G2's own drafted
+terms.
