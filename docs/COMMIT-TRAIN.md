@@ -1033,3 +1033,47 @@ the tree that morning: screenshots are real captures, not placeholders, so it bu
 if the capture path is honest to run without inventing anything. The run that finds the
 owner's line still tags `v0.5` the same morning and judges v0.6 against G2's own drafted
 terms.
+
+## Run — Dec 2 (twenty-sixth run; light stamp — the queue sits one row ahead and the tree says so)
+
+Today's calendar row (Wed Dec 2, S18c) was burned early on Dec 1 (`f687cc2`), so the queue
+stands one row ahead of the date: a light run by the Dec 1 plan written for exactly this
+morning — the three reads, the soak, and the morning judgment on S19a, no surplus and no
+invention. The badge itself was re-proven rather than inherited: GitHub's check-run API on
+the current HEAD shows **hygiene, backend, frontend all success**, so the green the README
+claims is still the green that exists.
+
+- **The three reads, executed against the host.** The owner's tests-only downgrade line is
+  still absent — every grep hit remains wording *awaiting* the decision, none records it;
+  the unit still answers **not-found** (`is-enabled`, exit 4), so the systemd half reads
+  **0d of 14** while the suite clock stands at **day 21 of 14** (57 green re-run today,
+  1.20s); `git tag` still lists **v0.4 only** — v0.5 HELD, v0.6 HELD behind it, tags don't
+  invert, still one human line from firing.
+- **No new EVIDENCED rows.** Nothing shipped ahead of its stamp since Dec 1; table vs
+  git-log agreement re-checked. Zero runtime drift: `git diff 862e72b` across
+  backend/frontend/scripts/.github is empty and the tree was clean at fetch — the Nov 26
+  full audit remains the live audit, and local main matched origin/main before the run.
+- **Soak clock recorded honestly**: 8093 unbroken since Nov 21 05:35 PT — ~264h at stamp
+  time; healthz ok with the scanner cadence healthy (last scan 2.0s prior); 18 listeners
+  on the latest pass (**−4 vs yesterday** — a real move in the count, stated as a count
+  only, no inventory); 904 trend hours (+24 exactly vs yesterday — the rollup folded
+  another clean day); 414 change events (+2, a quiet day stated as such).
+- **S19a judged against this morning's tree, as promised** (Dec 3 — README screenshots of
+  VPS / Light / Academic). The capture machinery is genuinely on the host and was verified
+  present; what is *not* yet honest is the target. A screenshot of the live dashboard
+  paints real port numbers, service names, and resident processes into a PNG — the exact
+  service inventory the standing rule keeps out of git permanently, and which hygiene.sh,
+  grepping text, cannot see inside an image. The slice burns only against captures of an
+  isolated demo instance rendering synthetic data — real pixels, not placeholders, of a
+  machine that is not this one. Tomorrow's run builds that path first if it burns at all;
+  forcing the live-host version would be the one way this artifact could leak itself.
+
+**Gates**: hygiene clean before and after the commit; suite 57 green; smoke 31/31; home
+200. Docs only — no build, no restart; the serving session is the same untouched one the
+stamp measures.
+
+Queue head: **through Dec 2 burned**, one row ahead of the date. Next real slice: **S19a**
+(Dec 3) under the isolation requirement above, with **S19b** (Dec 4, install.sh) behind it
+— the queue's own rule: R4 lands by Dec 18, and the runway holds without another early
+burn. The run that finds the owner's line tags `v0.5` the same morning and judges v0.6
+against G2's own drafted terms.
