@@ -1077,3 +1077,58 @@ Queue head: **through Dec 2 burned**, one row ahead of the date. Next real slice
 — the queue's own rule: R4 lands by Dec 18, and the runway holds without another early
 burn. The run that finds the owner's line tags `v0.5` the same morning and judges v0.6
 against G2's own drafted terms.
+
+## Run — Dec 3 (twenty-seventh run; the queue meets the date — S19a burns today, and the isolation promise is built before it is broken)
+
+Today's calendar row (Thu Dec 3, S19a — README screenshots of VPS / Light / Academic)
+arrived with a written precondition from the Dec 2 stamp: captures burn only against an
+isolated demo instance rendering synthetic data. Today's run built that path first, inside
+the slice itself, and then let the slice use it — `0e797a9` carries the capture script, the
+three PNGs, and the README section as one genuine change: no runtime source moved, so the
+serving app, the bundle, and the soak clock are all untouched by design.
+
+- **What the isolation actually means in code** (`scripts/capture-demo-screenshots.py`):
+  a scratch CWD gives the app its own SQLite (the DB path is CWD-relative), the real
+  frontend build is mounted by symlink so the pixels are real renders of the real bundle,
+  and the host scanner is patched to an idle coroutine **before** the lifespan starts — the
+  demo instance is structurally incapable of scanning the machine under it. The synthetic
+  world matches the S26 examples already published in the API: `anatomy-demo`, textbook
+  listeners on standard ports, generic residents, eight days of hourly raw scans plus
+  thirty-five archived hours so every period toggle draws. The promise fails loud: before
+  any PNG lands, the demo API must return only synthetic ports and residents, and each
+  rendered page's text must name `anatomy-demo` while containing no host name, no serving
+  port, and no non-loopback IP. The three captures passed those assertions and re-passed
+  them on the tripwire's first live run.
+- **The three reads, executed against the host.** The owner's tests-only downgrade line is
+  still absent — every grep hit remains wording *awaiting* the decision, none records it;
+  the unit still answers **not-found** (`is-enabled`, exit 4), so the systemd half reads
+  **0d of 14** while the suite clock stands at **day 22 of 14** (57 green re-run today,
+  1.16s); `git tag` still lists **v0.4 only** — v0.5 HELD, v0.6 HELD behind it, still one
+  human line from firing.
+- **S19a is the new EVIDENCED row**: shipped as `0e797a9`, proven in the tree it touches —
+  committed script, committed captures, committed README embeds. No other table-vs-code
+  deltas: nothing else shipped ahead of its stamp.
+- **Soak clock recorded honestly**: 8093 unbroken since Nov 21 05:35 PT — ~288h at stamp
+  time; healthz ok with the scanner cadence healthy (last scan 8.7s prior); 16 listeners
+  on the latest pass (**−2 vs yesterday** — a count, stated as a count, no inventory);
+  952 trend hours (**+48 vs yesterday, not +24** — the retention log shows two archive
+  passes landed inside the stamp window; `hour` is the table's primary key, so the extra
+  rows are genuinely new distinct hours, not duplicates); 422 change events (+8 — and
+  partly today's own doing: the demo instance's ephemeral loopback listener was visible to
+  the host scanner while it served, started a row, then stopped one; stated as a count,
+  no inventory, the same way every other row is kept).
+- **Badge honesty caveat, recorded where it belongs.** GitHub's check-run API could not be
+  reached from this session (the remote here is SSH-only; no API credential in hand). The
+  README badge was last re-proven green on the Dec 2 HEAD; whether it is green on
+  `0e797a9` is an open read for tomorrow, and the stamp says so instead of inheriting the
+  color.
+
+**Gates**: hygiene clean before and after both commits of this run; suite 57 green; smoke
+31/31; home 200. No backend or frontend source changed — no restart, no build; the serving
+session is the same untouched one the stamp measures.
+
+Queue head: **through Dec 3 burned — the queue now sits exactly on the date.** Next real
+slice: **S19b** (Dec 4, `install.sh` one-command quickstart); **S19c** (Dec 5) verifies it
+on a clean venv and depends on it, so no early double-burn. Tomorrow's run re-proves the
+badge against the day's HEADs via the check-run API wherever its credentials live, and
+the run that finds the owner's line tags `v0.5` the same morning.
