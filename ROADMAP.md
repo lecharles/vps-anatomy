@@ -110,7 +110,7 @@ Unassigned days are buffer/soak. Weekends marked (light) are small work.
 |------|------|
 | Tue Dec 1 | S18b · CI runs hygiene gate on every push — done (burned Nov 30, early) |
 | Wed Dec 2 | S18c · CI green + status badge in README — done (burned Dec 1, early) |
-| Thu Dec 3 | S19a · README screenshots (VPS / Light / Academic) |
+| Thu Dec 3 | S19a · README screenshots (VPS / Light / Academic) — done (isolated synthetic demo instance; capture path committed with the pixels) |
 | Fri Dec 4 | S19b · `install.sh` one-command quickstart |
 | Sat Dec 5 (light) | S19c · quickstart verified on clean venv |
 | Sun Dec 6 | buffer |

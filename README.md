@@ -13,6 +13,27 @@ The project doubles as its own subject. The scanner that powers the diagrams
 is described by the same diagrams, and the API reference at `/docs` is the
 honest inventory of everything the site knows.
 
+## The dashboard
+
+Three themes share one token contract — the same design language the API
+reference wears. These pictures come from an isolated demo machine, never
+from a serving host: `scripts/capture-demo-screenshots.py` boots the real
+app against a synthetic database with the host scanner switched off, and
+refuses to write a PNG whose rendered text contains a single non-synthetic
+fact. Re-run it after any UI change.
+
+**Default** — the dark terminal look:
+
+![Dashboard, default theme](docs/screenshots/home-vps.png)
+
+**Light**:
+
+![Dashboard, light theme](docs/screenshots/home-light.png)
+
+**Academic**:
+
+![Dashboard, academic theme](docs/screenshots/home-academic.png)
+
 ## Stack
 
 - Frontend: React 19 + TypeScript + Vite, React Router. No component library; styles are semantic CSS custom properties (`frontend/src/index.css`) with three themes sharing one token contract, and one mobile layout pass (640px breakpoint — at 375px long host tokens wrap in their boxes and wide SVG charts scroll at native size instead of shrinking to illegibility).
