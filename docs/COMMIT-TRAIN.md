@@ -61,6 +61,8 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Fri Nov 27 | **G2 · tag v0.6 (Depth complete)** + release notes stub | PARTIAL — stub SHIPPED (`docs/RELEASE-NOTES.md`); tag HELD: v0.5 must precede (tags don't invert), owner's downgrade line still absent from the tree, systemd half re-checked 0d of 14 today | 359c6c1 | Nov 27 |
 | Tue Dec 1 | S18b · CI runs hygiene gate on every push | SHIPPED (burned early, Nov 30) — proven live: all three jobs green on the burn commit itself | d7ab203 | Nov 30 |
 | Wed Dec 2 | S18c · CI green + status badge in README | SHIPPED (burned early, Dec 1) — premise measured first: three check-runs success on HEAD, badge URL fetched live (200, "CI - passing") before the two lines were committed | f687cc2 | Dec 1 |
+| Thu Dec 3 | S19a · README screenshots (VPS / Light / Academic) | SHIPPED (burned on date, under the Dec 2 isolation requirement: captures come only from a synthetic demo instance — real pixels of a machine that is not this one; script + PNGs + README embed in one commit) | 0e797a9 | Dec 3 |
+| Fri Dec 4 | S19b · `install.sh` one-command quickstart | SHIPPED (burned on date; proven end to end on this host: fresh clone → ./install.sh → boot on a scratch port → 31/31 smoke as a day-zero install → teardown. First live run failed on the missing venv machinery and the slice was rewritten around what that failure taught) | d89183b | Dec 4 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -1132,3 +1134,55 @@ slice: **S19b** (Dec 4, `install.sh` one-command quickstart); **S19c** (Dec 5) v
 on a clean venv and depends on it, so no early double-burn. Tomorrow's run re-proves the
 badge against the day's HEADs via the check-run API wherever its credentials live, and
 the run that finds the owner's line tags `v0.5` the same morning.
+
+## Run — Dec 4 (twenty-eighth run; the date is met and the installer learns the quickest from failing on its own host)
+
+Today's calendar row (Fri Dec 4, S19b — `install.sh` one-command quickstart) burned on date
+as `d89183b`, and it is the rare slice whose commit message records a first-run failure. The
+live test — fresh clone at the commit, `./install.sh` executed end to end — died in step one
+on this machine: `python3 -m venv` cannot run here (no ensurepip; `python3-venv` is not
+installed). The repo had never noticed because production itself runs the *system* interpreter
+through the launcher. An installer that only works on hypothetical machines is marketing, so
+the slice was rewritten around what that failure taught: try the clean venv; where the venv
+machinery is absent but the interpreter already carries the app's dependencies — this host's
+exact shape — say so plainly and fall back; never sudo, never write outside the repo directory
+except the npm cache. A half-written `.venv` left by a failed run is removed on sight rather
+than trusted. Then the whole promise was re-run and honoured: fresh clone → `./install.sh` →
+boot on its own scratch port → **smoke 31/31 as a day-zero install** (the archive check passed
+because the retention job folds the installer's first hour on its own) → teardown.
+
+- **Badge read, the Dec 3 promise kept.** GitHub's check-run API (public repo, no credential
+  needed — which is how the open read gets done from an SSH-only session) shows **hygiene,
+  backend, frontend all success** on the pre-run HEAD `415b7a3`. The README's green is current
+  again, not inherited; this run's pushed HEADs re-prove or fail to re-prove their own color.
+- **The three reads, executed against the host.** The owner's tests-only downgrade line is
+  still absent — every grep hit remains wording *awaiting* the decision, none records it;
+  `systemctl is-enabled` still answers **not-found** (exit 4), so the systemd half reads
+  **0d of 14** while the suite clock stands at **day 23 of 14** (57 green re-run today);
+  `git tag` still lists **v0.4 only** — v0.5 HELD, v0.6 HELD behind it, still one human line
+  from firing.
+- **New EVIDENCED rows:** none beyond today's burn. The table was corrected to carry S19a as
+  a row (it had only ever existed in the Dec 3 prose), so the ledger's table and prose agree
+  through Dec 4.
+- **No runtime drift, by design.** No backend or frontend source moved — the `npm run build`
+  re-run during the gate reproduced byte-identical bundle hashes, and the serving session is
+  the same untouched one the stamp measures: 8093 unbroken since Nov 21 05:35 PT, **~312h**.
+- **Soak clock recorded honestly**: healthz ok, scanner cadence healthy (last scan 9.5s
+  prior); 19 listeners (**+3 vs yesterday** — a count, no inventory, and part of it is today's
+  own test instance's ephemeral loopback listener appearing and vanishing under the host's
+  real scanner, the same honest footnote the Dec 3 run carried); 952 trend hours (**+0 vs
+  yesterday** — no fold landed inside this stamp window; the double fold of Dec 3 already
+  archived through the hour, next fold lands on its own schedule); 449 change events (+27 —
+  again partly the test instance's own listener churn, stated as a count).
+
+**Gates**: hygiene clean at the slice commit and re-run at this stamp; suite 57 green; smoke
+31/31 against the day-zero install *and* 31/31 against the live host; home 200. No restart, no
+deploy — the only port this run touched was a scratch one, already closed.
+
+Queue head: **through Dec 4 burned — on the date again.** Next: **S19c** (Dec 5, light —
+quickstart verified on a clean venv). One honest wrinkle already found and flagged: a "clean
+venv" verification needs the venv machinery, which this host lacks (same root-shaped gap as
+the S10a unit line). Tomorrow's run tries the available routes — a user-level toolchain if
+one exists without sudo, else verifies every path the fallback covers and records the venv
+half as root-pending rather than claiming a check it did not run. Either way S19c burns with
+whatever is true. The run that finds the owner's line tags `v0.5` the same morning.
