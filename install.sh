@@ -8,10 +8,13 @@
 # Overrides: APP_PORT (default 8093), APP_HOST (default 127.0.0.1).
 # Set APP_HOST to a non-loopback address only on a machine you mean to
 # expose. No sudo, ever: the installer prefers a .venv inside this
-# directory; where the venv machinery is missing but the dependencies are
-# already provisioned (the production host's own shape), it says so and
-# uses that interpreter instead. It writes nothing outside this directory
-# except the npm cache. Re-run after a pull — it is idempotent.
+# directory built the standard way; where the standard venv machinery is
+# missing it builds the same clean .venv with uv (a user-level tool, no
+# root) before it will consider anything else; only where no venv path
+# exists at all but the dependencies are already provisioned (the
+# production host's own shape) does it say so and use that interpreter.
+# It writes nothing outside this directory except tool caches (npm, uv).
+# Re-run after a pull — it is idempotent.
 #
 # The database is created on first start (backend/vps_anatomy.db,
 # gitignored). The scanner lives inside the app process, so installing
@@ -41,19 +44,38 @@ if [ ! -d .venv ]; then
   # python3 -m venv exits non-zero but leaves the skeleton behind.
   if ! python3 -m venv .venv 2>/dev/null || ! [ -x .venv/bin/python ] || ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
     rm -rf .venv
-    if python3 -c "import fastapi, uvicorn, sqlalchemy, pydantic" 2>/dev/null; then
-      echo "venv machinery unavailable (python3-venv not installed) — falling back to"
-      echo "the system python3, which already carries this app's dependencies."
+    # Second choice: uv. It builds a real clean venv without the
+    # python3-venv machinery, lives in the user's home, and needs no
+    # sudo — so a machine that cannot do the standard thing can still do
+    # the clean thing. --seed puts pip inside, keeping a uv-built venv
+    # indistinguishable (to this script and to the user) from a
+    # standard-built one.
+    UV=""
+    if command -v uv >/dev/null 2>&1; then UV="$(command -v uv)"
+    elif [ -x "$HOME/.local/bin/uv" ]; then UV="$HOME/.local/bin/uv"
+    fi
+    if [ -n "$UV" ] && "$UV" venv --seed .venv >/dev/null 2>&1 \
+       && [ -x .venv/bin/python ] && .venv/bin/python -m pip --version >/dev/null 2>&1; then
+      echo "python3 -m venv machinery unavailable (no ensurepip) — building the"
+      echo "clean venv with uv instead (user-level, no sudo)."
+      USING_UV=1
+    elif python3 -c "import fastapi, uvicorn, sqlalchemy, pydantic" 2>/dev/null; then
+      echo "no venv path on this machine (python3-venv and uv both absent) — falling"
+      echo "back to the system python3, which already carries this app's dependencies."
       PY="$(command -v python3)"
     else
-      die "cannot create a virtualenv (python3-venv is likely missing: apt install python3-venv) and the system python lacks the app's dependencies"
+      die "cannot create a virtualenv (install python3-venv or uv) and the system python lacks the app's dependencies"
     fi
   fi
 fi
 if [ -z "$PY" ]; then
   PY="$ROOT/.venv/bin/python"
-  "$PY" -m pip install --quiet --upgrade pip
-  "$PY" -m pip install --quiet -r backend/requirements.txt
+  if [ "${USING_UV:-0}" = 1 ]; then
+    "$UV" pip install --python "$PY" -r backend/requirements.txt
+  else
+    "$PY" -m pip install --quiet --upgrade pip
+    "$PY" -m pip install --quiet -r backend/requirements.txt
+  fi
 fi
 "$PY" -c "import fastapi, uvicorn, sqlalchemy, pydantic" \
   && echo "imports clean: fastapi, uvicorn, sqlalchemy, pydantic"
