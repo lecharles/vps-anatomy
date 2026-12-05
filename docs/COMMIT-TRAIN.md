@@ -63,6 +63,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Wed Dec 2 | S18c · CI green + status badge in README | SHIPPED (burned early, Dec 1) — premise measured first: three check-runs success on HEAD, badge URL fetched live (200, "CI - passing") before the two lines were committed | f687cc2 | Dec 1 |
 | Thu Dec 3 | S19a · README screenshots (VPS / Light / Academic) | SHIPPED (burned on date, under the Dec 2 isolation requirement: captures come only from a synthetic demo instance — real pixels of a machine that is not this one; script + PNGs + README embed in one commit) | 0e797a9 | Dec 3 |
 | Fri Dec 4 | S19b · `install.sh` one-command quickstart | SHIPPED (burned on date; proven end to end on this host: fresh clone → ./install.sh → boot on a scratch port → 31/31 smoke as a day-zero install → teardown. First live run failed on the missing venv machinery and the slice was rewritten around what that failure taught) | d89183b | Dec 4 |
+| Sat Dec 5 (light) | S19c · quickstart verified on clean venv | SHIPPED (burned on date; the clean path was made real and then proven: fresh clone at the commit → stdlib venv fails exactly as predicted (no ensurepip) → uv builds a genuine clean .venv (all four deps resolve inside it, zero system site-packages, pip seeded) → day-zero boot on a scratch port → 31/31 smoke → idempotent rerun reuses the same venv → teardown. No sudo was used; the system-python fallback stays a last resort, no longer this host's habit) | 9975f98 | Dec 5 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -1186,3 +1187,59 @@ the S10a unit line). Tomorrow's run tries the available routes — a user-level 
 one exists without sudo, else verifies every path the fallback covers and records the venv
 half as root-pending rather than claiming a check it did not run. Either way S19c burns with
 whatever is true. The run that finds the owner's line tags `v0.5` the same morning.
+
+## Run — Dec 5 (twenty-ninth run; the clean venv stopped being hypothetical by meeting a tool that was already on the box)
+
+Today's calendar row (Sat Dec 5, light — S19c: quickstart verified on a clean venv) burned
+on date as `9975f98`. Yesterday's plan was one sentence: *try the available routes — a
+user-level toolchain if one exists without sudo, else record the venv half as root-pending.*
+The route exists. `uv` lives in the user's home on this host — no sudo, no root, nothing
+apt-shaped — and it builds a real virtualenv without the python3-venv machinery the box has
+never had. So S19c did not file the venv half as pending; it closed it. The installer now
+knows the order of preference: standard `python3 -m venv` first; where its machinery is
+missing, build the same clean `.venv` with `uv venv --seed` (seeded so pip is inside and the
+venv behaves exactly like a standard-built one, which also keeps the broken-venv detector
+honest); system-python only when no venv path exists at all. A fallback should be the last
+resort, not the habit.
+
+- **The verification, executed as promised.** Fresh clone at `9975f98` in a scratch directory
+  → `./install.sh`: the stdlib path failed exactly as predicted (no ensurepip), the uv branch
+  fired and said so plainly, 25 packages landed inside the venv, and the frontend built from
+  source. Isolation was asserted, not assumed: all four app dependencies resolve from inside
+  the venv's own site-packages and **no system site- or dist-packages path appears on the
+  venv's `sys.path` at all** (the stdlib paths it shares are by design; the third-party ones
+  are the isolation question, and they answered). Boot from that venv on a scratch loopback
+  port answered healthz in 2s — `/proc/<pid>/cmdline` confirms the running interpreter was the
+  venv's — and **smoke passed 31/31 as a day-zero clean-venv install** before teardown closed
+  the port. Idempotency re-run: the existing `.venv` was reused in place (same inode), not
+  rebuilt, not misdetected as broken.
+- **The three reads, executed against the host.** The owner's tests-only downgrade line is
+  still absent — every grep hit remains wording *awaiting* the decision, none records it;
+  `systemctl is-enabled` still answers **not-found** (exit 4), so the systemd half reads
+  **0d of 14** while the suite clock stands at **day 24 of 14** (57 green re-run today,
+  1.07s); `git tag` still lists **v0.4 only** — v0.5 HELD, v0.6 HELD behind it, still one
+  human line from firing.
+- **Badge read.** GitHub's check-run API shows hygiene, backend, frontend **all success** on
+  the pre-run HEAD `aed567f`, so the README's green was current going in; this run's pushed
+  HEAD `9975f98` was still queued at stamp time — its own color is the next run's read, not an
+  inherited claim.
+- **New EVIDENCED rows:** none beyond today's burn — S19c enters the table with its proof.
+- **No runtime drift, by design.** Only `install.sh` moved; it is not served code — the
+  backend never imports it. No restart, no build; the serving session stays the one the soak
+  measures: 8093 unbroken since Nov 21 05:35 PT, **~336h**.
+- **Soak clock recorded honestly**: healthz ok (last scan 19.0s prior); 19 listeners
+  (**±0 vs yesterday** — a count, no inventory); 976 trend hours (**+24** — one retention
+  fold landed inside the window; primary-key hours, stated not smoothed); 453 change events
+  (**+4** — quiet-day range, and part of it is today's own day-zero test instance's ephemeral
+  loopback listener appearing and vanishing under the host's real scanner, the same honest
+  footnote the last two runs carried).
+
+**Gates**: hygiene clean on the staged slice and re-run at this stamp; suite 57 green; smoke
+31/31 against the day-zero clean-venv install *and* 31/31 against the live host; home 200.
+The only port this run touched was a scratch one, already closed.
+
+Queue head: **through Dec 5 burned — on the date.** Tomorrow (Sun Dec 6) is a buffer row.
+Next real slice: **S20a** (Dec 7, CHANGELOG.md from commit history), with **S20b** (Dec 8,
+tag v0.7) behind it — v0.7's gate needs checking against the HELD v0.5/v0.6 chain on that
+morning, since tags don't invert. The run that finds the owner's line tags `v0.5` the same
+morning.
