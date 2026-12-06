@@ -114,7 +114,7 @@ Unassigned days are buffer/soak. Weekends marked (light) are small work.
 | Fri Dec 4 | S19b · `install.sh` one-command quickstart — done (burned on date; fresh clone proven end to end) |
 | Sat Dec 5 (light) | S19c · quickstart verified on clean venv — done (clean path made real via user-level uv; proven on this host end to end: fresh clone → real .venv → day-zero boot → 31/31 → teardown) |
 | Sun Dec 6 | buffer |
-| Mon Dec 7 | S20a · CHANGELOG.md from commit history |
+| Mon Dec 7 | S20a · CHANGELOG.md from commit history — done (burned Dec 6, early; every cited hash verified against the log) |
 | Tue Dec 8 | S20b · tag v0.7 (Bar-up-to-now) |
 | Wed Dec 9 | S34 · signal-flow: today vs yesterday medians |
 | Thu Dec 10 | S35 · machine events: uptime resets, reboots into Changes |
