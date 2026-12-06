@@ -64,6 +64,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Thu Dec 3 | S19a · README screenshots (VPS / Light / Academic) | SHIPPED (burned on date, under the Dec 2 isolation requirement: captures come only from a synthetic demo instance — real pixels of a machine that is not this one; script + PNGs + README embed in one commit) | 0e797a9 | Dec 3 |
 | Fri Dec 4 | S19b · `install.sh` one-command quickstart | SHIPPED (burned on date; proven end to end on this host: fresh clone → ./install.sh → boot on a scratch port → 31/31 smoke as a day-zero install → teardown. First live run failed on the missing venv machinery and the slice was rewritten around what that failure taught) | d89183b | Dec 4 |
 | Sat Dec 5 (light) | S19c · quickstart verified on clean venv | SHIPPED (burned on date; the clean path was made real and then proven: fresh clone at the commit → stdlib venv fails exactly as predicted (no ensurepip) → uv builds a genuine clean .venv (all four deps resolve inside it, zero system site-packages, pip seeded) → day-zero boot on a scratch port → 31/31 smoke → idempotent rerun reuses the same venv → teardown. No sudo was used; the system-python fallback stays a last resort, no longer this host's habit) | 9975f98 | Dec 5 |
+| Mon Dec 7 | S20a · CHANGELOG.md from commit history | SHIPPED (burned early, Dec 6; written from git log, not the ledger — all 55 cited hashes resolved against the real history before the commit, and the check caught a fabricated hash in the first draft, corrected to the true burn commit; held tags stated on the face; zero host facts) | ac35fbd | Dec 6 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -1243,3 +1244,50 @@ Next real slice: **S20a** (Dec 7, CHANGELOG.md from commit history), with **S20b
 tag v0.7) behind it — v0.7's gate needs checking against the HELD v0.5/v0.6 chain on that
 morning, since tags don't invert. The run that finds the owner's line tags `v0.5` the same
 morning.
+
+## Run — Dec 6 (thirtieth run; the buffer row burned tomorrow's slice by writing the log's own index, and the index caught a lie in its first draft)
+
+Today's calendar row (Sun Dec 6) is a buffer, but the run did not spend itself on
+bookkeeping alone: **S20a (Dec 7, CHANGELOG.md from commit history) burned one day early**
+as `ac35fbd` — the train's standing surplus of exactly one row, exercised the way November
+exercised it (S29 through S18c all burned early). The slice is genuinely new surface: the
+repo had no changelog in 96 commits, and this one was written from `git log`, not from the
+ledger — which is the only way a changelog keeps its purpose.
+
+- **The slice's honest proof is a bug it caught in itself.** Before committing, every cited
+  short hash was resolved against real history. One did not exist: the first draft's
+  systemd-unit line carried an invented hash. Corrected to the true burn (`f6a539f`) before
+  commit — the verification ran, not just the claim. All 55 cited hashes resolve; spot-reads
+  confirm the prose matches each commit's subject.
+- **Public-artifact discipline on its own terms:** no host, port, address, or name appears;
+  held tags are stated on the changelog's face (v0.5/v0.6 wait on the owner's recorded
+  decision, so the file reads the same as `git tag` does). Hygiene clean on the staged tree.
+- **The three reads, executed against the host.** The owner's tests-only downgrade line is
+  still absent — every grep hit remains wording *awaiting* the decision, none records it;
+  `systemctl is-enabled` still answers **not-found** (exit 4), so the systemd half reads
+  **0d of 14** while the suite clock stands at **day 25 of 14** (57 green re-run today,
+  1.02s); `git tag` still lists **v0.4 only** — v0.5 HELD, v0.6 HELD, v0.7 therefore
+  unfireable behind them: tags don't invert, so tomorrow's S20b row is a gate read, not a
+  tag, unless the owner's line lands first.
+- **Badge read — Dec 5's open item closed.** GitHub's check-run API shows hygiene, backend,
+  frontend **all success** on the pre-run HEAD `7331e5a`, so the README's green is current
+  going in; today's pushed HEAD's own color is, per the standing rule, the next run's read.
+- **New EVIDENCED rows:** S20a enters the table with its proof; no other row moved (nothing
+  shipped ahead of its stamp beyond today's sanctioned early burn).
+- **No runtime drift, by design.** Only `CHANGELOG.md`, `ROADMAP.md`, and this ledger move —
+  the backend never imports any of them. No restart, no build; the serving session stays the
+  one the soak measures: 8093 unbroken since Nov 21 05:35 PT, **~360h**.
+- **Soak clock recorded honestly**: healthz ok (last scan 27.1s prior); 19 listeners
+  (**±0 vs yesterday** — a count, no inventory; and this run touched no port at all, so no
+  test churn hides inside it); 1000 trend hours (**+24** — one retention fold landed inside
+  the window; primary-key hours, stated not smoothed); 455 change events (**+2** — a genuinely
+  quiet Sunday, stated as such).
+
+**Gates**: hygiene clean on the staged slice and re-run at this stamp; suite 57 green; smoke
+31/31 against the live host; home 200. Docs-only run — no build, no restart, no scratch port.
+
+Queue head: **through Dec 7 burned — one day ahead, the sanctioned surplus.** Tomorrow
+(Mon Dec 7): S20b (Dec 8, tag v0.7) is judged against the host, not the calendar — with v0.5
+and v0.6 still HELD the honest outcome is v0.7 held too, recorded the same way, while S34
+(Dec 9, today-vs-yesterday medians) becomes the early-burn candidate judged against that
+morning's tree. The run that finds the owner's line tags `v0.5` the same morning.
