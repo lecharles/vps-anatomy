@@ -65,6 +65,8 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Fri Dec 4 | S19b · `install.sh` one-command quickstart | SHIPPED (burned on date; proven end to end on this host: fresh clone → ./install.sh → boot on a scratch port → 31/31 smoke as a day-zero install → teardown. First live run failed on the missing venv machinery and the slice was rewritten around what that failure taught) | d89183b | Dec 4 |
 | Sat Dec 5 (light) | S19c · quickstart verified on clean venv | SHIPPED (burned on date; the clean path was made real and then proven: fresh clone at the commit → stdlib venv fails exactly as predicted (no ensurepip) → uv builds a genuine clean .venv (all four deps resolve inside it, zero system site-packages, pip seeded) → day-zero boot on a scratch port → 31/31 smoke → idempotent rerun reuses the same venv → teardown. No sudo was used; the system-python fallback stays a last resort, no longer this host's habit) | 9975f98 | Dec 5 |
 | Mon Dec 7 | S20a · CHANGELOG.md from commit history | SHIPPED (burned early, Dec 6; written from git log, not the ledger — all 55 cited hashes resolved against the real history before the commit, and the check caught a fabricated hash in the first draft, corrected to the true burn commit; held tags stated on the face; zero host facts) | ac35fbd | Dec 6 |
+| Tue Dec 8 | S20b · tag v0.7 (Bar-up-to-now) | HELD — gate read executed one day early (Dec 7) per the written plan: owner's downgrade line still absent, systemd half still 0d of 14, tags still v0.4-only; v0.7 cannot invert its way ahead of the chain, and no tag was created | — | Dec 7 |
+| Wed Dec 9 | S34 · signal-flow: today vs yesterday medians | SHIPPED (burned early, Dec 7; whole-UTC-date folding with the gap-not-zero contract kept one level up; 4 new suite tests take the suite 57 → 61; live read 0.055 vs 0.054 ms — a flat day, stated as one; first backend change in 16 days, proven by post-restart curl) | a03b45d | Dec 7 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -1291,3 +1293,59 @@ Queue head: **through Dec 7 burned — one day ahead, the sanctioned surplus.** 
 and v0.6 still HELD the honest outcome is v0.7 held too, recorded the same way, while S34
 (Dec 9, today-vs-yesterday medians) becomes the early-burn candidate judged against that
 morning's tree. The run that finds the owner's line tags `v0.5` the same morning.
+
+
+## Run — Dec 7 (thirty-first run; the first backend change in sixteen days, and the soak clock ended at ~384h because the day's work honestly asked for the restart)
+
+Yesterday's plan had two moves for this morning, and both were made against the host,
+not the calendar: **S20b judged** and **S34 burned early** as the sanctioned surplus
+(the Dec 8 row it stands behind is a *hold*, not work the train can do — the queue
+advances by the next real slice, and the held row stays open until the owner speaks).
+
+- **S34 (`a03b45d`) — signal flow gains day over day.** `/api/latency/daily` folds the
+  probe record into one median per **whole UTC calendar date** (the same clock the trend
+  archive keeps; `days=2` is exactly today + yesterday, never a rolling 48h splitting a
+  third date), and the Signal Flow page renders both days plus a delta row. The
+  gap-not-zero contract survives the fold: a day that probed and answered nothing reads
+  `median: null` with its counts intact; days with no rows are absent, not zero-filled;
+  every no-data branch on the page states what it is. Four new tests (date separation,
+  window edge, gap-not-zero, scan/port dedupe) take the suite **57 → 61**. Live read
+  after deploy: today folded ~24k probe rows, yesterday ~43k — medians **0.055 vs
+  0.054 ms**, a flat day, stated as one.
+- **The restart was honest, and it cost the soak clock.** The pre-restart curl served
+  the SPA fallback — proof the route wasn't live — so uvicorn restarted at **05:35:18
+  PT** via launch-8093.sh in the rebuilt `8093` session. The unbroken run since
+  Nov 21 05:35 PT reached **~384h (16 days)** and ends today *because the shipped slice
+  required it*, not from drift: the soak number resets to day 1 as of this morning.
+- **The three reads, executed.** Owner's tests-only downgrade line still absent — every
+  grep hit remains wording awaiting the decision, none records it; `systemctl
+  is-enabled` still answers **not-found**, so the systemd half reads **0d of 14** while
+  the suite clock stands at **day 26 of 14** (61 green re-run today); `git tag` still
+  lists **v0.4 only** — v0.5 HELD, v0.6 HELD, therefore **v0.7 recorded HELD today**,
+  one day before its Dec 8 row: tags don't invert, and no tag was created.
+- **Badge read — Dec 6's open item closed.** GitHub's check-run API shows hygiene,
+  backend, frontend **all success** on the pre-run HEAD `f093dfb`; today's pushed HEADs'
+  own color belongs to the next run per the standing rule.
+- **New EVIDENCED rows:** S34 enters the table with its hash; S20b enters as an explicit
+  HELD row with the gate read's date — the table now tells both halves of tomorrow.
+- **Soak clock recorded honestly**: healthz ok (last scan 18.9s prior, post-restart
+  scanner fresh and catching up); 19 listeners (**±0** — a count, no inventory);
+  **1048 trend hours (+48 vs yesterday's 1000)** — two folds landed inside the window,
+  one of them the restart's own boot fold; **483 change events (+28)** — part of which
+  is this run's restart observed by the host's own scanner as its port flapped once,
+  a count, footnoted not smoothed.
+
+**Gates**: hygiene clean on the staged slice and re-run at this stamp; suite **61**;
+smoke **31/31**; home 200; the new endpoint proven by live post-restart curl, not by
+the test client alone. Frontend built via `npm run build`, deployed via
+`deploy-static.sh` (single origin, hashed asset tracked in the repo, live-read never
+hardcoded).
+
+Queue head: **real slices burned through Dec 9 — one surplus ahead of the next
+burnable row** (Dec 8's held S20b cannot be burned by the train). Tomorrow (Tue Dec 8):
+light run — the three reads again (the run that finds the owner's line tags `v0.5` the
+same morning and the v0.6/v0.7 chain judges itself in sequence), the badge color of
+`a03b45d` read from the API, and **S35 (Dec 10, machine events into Changes)** judged
+against that morning's tree as the early-burn candidate — noting that the restart
+resets the uptime-reset evidence the slice will read, which is itself something the
+slice's first numbers will show.

@@ -115,8 +115,8 @@ Unassigned days are buffer/soak. Weekends marked (light) are small work.
 | Sat Dec 5 (light) | S19c · quickstart verified on clean venv — done (clean path made real via user-level uv; proven on this host end to end: fresh clone → real .venv → day-zero boot → 31/31 → teardown) |
 | Sun Dec 6 | buffer |
 | Mon Dec 7 | S20a · CHANGELOG.md from commit history — done (burned Dec 6, early; every cited hash verified against the log) |
-| Tue Dec 8 | S20b · tag v0.7 (Bar-up-to-now) |
-| Wed Dec 9 | S34 · signal-flow: today vs yesterday medians |
+| Tue Dec 8 | S20b · tag v0.7 (Bar-up-to-now) — gate read Dec 7 (early): HELD (v0.5/v0.6 still ahead unfireable; tags don't invert) |
+| Wed Dec 9 | S34 · signal-flow: today vs yesterday medians — done (burned Dec 7, early; day-folded `/api/latency/daily` + Day over day panel, suite 57→61) |
 | Thu Dec 10 | S35 · machine events: uptime resets, reboots into Changes |
 | Fri Dec 11 | buffer |
 | Sat Dec 12 (light) | buffer: fix whatever broke |
