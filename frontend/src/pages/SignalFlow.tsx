@@ -3,6 +3,7 @@ import { useApi, relTime } from '../hooks/useApi'
 type Module = { module_id: string; status: string }
 type Service = { port: number; name: string; public: boolean }
 type Hop = { timestamp: string; port: number; connect_ms: number | null; ok: boolean; probes: number; hits: number }
+type Daily = { day: string; median_ms: number | null; scans: number; ports: number; samples: number; answered: number }
 
 // S14b: median of the measured loopback handshakes, computed client-side
 // from the same scan that feeds every other number on this page.
@@ -46,6 +47,11 @@ export default function SignalFlow() {
   // /api/services/ — nothing about this machine's residents lives in code.
   const { data: hops, error: hopsError } = useApi<Hop[]>('/api/latency/', 15000)
   const { data: services } = useApi<Service[]>('/api/services/', 15000)
+  // S34: the same hops folded by UTC day — today vs yesterday, as one
+  // number per day. Null median is a stated gap, rendered as one.
+  const { data: daily } = useApi<Daily[]>('/api/latency/daily?days=2', 60000)
+  const today = daily?.[0] ?? null
+  const yday = daily?.[1] ?? null
   const answered = (hops ?? []).filter((h) => h.ok && h.connect_ms != null)
   const ms = answered.map((h) => h.connect_ms as number)
   const med = median(ms)
@@ -170,6 +176,46 @@ export default function SignalFlow() {
           </div>
         </section>
       )}
+
+      {/* S34: day over day — the same measured hops, folded to one
+          median per UTC day. No branch here renders a guessed number. */}
+      <section>
+        <h2 className="eyebrow">Day over day</h2>
+        <div className="rows">
+          {!daily ? (
+            <div className="row"><span className="name mono">…</span>
+              <span className="detail">folding the day's hop timings…</span></div>
+          ) : daily.length === 0 ? (
+            <div className="row"><span className="name mono">—</span>
+              <span className="detail">no probe rows inside the window yet — days appear here once the scanner has measured a full date boundary.</span></div>
+          ) : (
+            daily.map((d) => (
+              <div className="row" key={d.day}>
+                <span className="name mono" style={{ color: d.median_ms != null ? 'var(--primary-bright)' : 'var(--text-faint)' }}>
+                  {d.day === new Date().toISOString().slice(0, 10) ? 'today · ' : ''}UTC {d.day}
+                </span>
+                <span className="detail">
+                  {d.median_ms != null ? (
+                    <>day median {fmtMs(d.median_ms)} · {d.scans} scans · {d.answered} of {d.samples} probe blocks answered on {d.ports} ports</>
+                  ) : (
+                    <>{d.scans} scans probed {d.ports} ports and NONE answered — a stated gap, one level up</>
+                  )}
+                </span>
+              </div>
+            ))
+          )}
+          {today?.median_ms != null && yday?.median_ms != null && (
+            <div className="row">
+              <span className="name mono" style={{ color: 'var(--text-faint)' }}>Δ vs yesterday</span>
+              <span className="detail">
+                {today.median_ms === yday.median_ms
+                  ? 'flat — today\'s day median equals yesterday\'s'
+                  : `${fmtMs(Math.abs(today.median_ms - yday.median_ms))} ${today.median_ms < yday.median_ms ? 'faster' : 'slower'} than yesterday (${(today.median_ms / yday.median_ms).toFixed(2)}×)`}
+              </span>
+            </div>
+          )}
+        </div>
+      </section>
 
       <section>
         <h2 className="eyebrow">Hop by hop</h2>

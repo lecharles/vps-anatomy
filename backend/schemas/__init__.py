@@ -48,6 +48,21 @@ class LatencyReading(BaseModel):
     class Config:
         from_attributes = True
 
+
+class LatencyDaily(BaseModel):
+    """S34 — one UTC day of hop timings, folded to a single number.
+
+    median_ms is the median of the day's per-scan probe medians;
+    None means the day measured ports but nothing answered — the
+    same stated gap as a raw row, never a zero that reads 'instant'.
+    """
+    day: str  # "YYYY-MM-DD", UTC — the same clock the trend buckets use
+    median_ms: Optional[float] = None
+    scans: int   # distinct probe blocks in the day
+    ports: int   # distinct ports probed
+    samples: int  # probe-block rows
+    answered: int  # rows that actually answered on loopback
+
 class ModuleState(BaseModel):
     id: int
     timestamp: datetime

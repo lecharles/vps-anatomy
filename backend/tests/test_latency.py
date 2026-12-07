@@ -129,3 +129,58 @@ def test_history_filters_one_port(client, db):
     rows = client.get("/api/latency/history?port=22&limit=10").json()
     assert len(rows) == 3 and all(r["port"] == 22 for r in rows)
     assert rows[0]["timestamp"] > rows[-1]["timestamp"]   # newest first
+
+
+# ---- S34: day-folded medians ----------------------------------------------
+
+def _day(offset: int, hour: int = 12):
+    """A UTC datetime `offset` days back from now, mid-day (so test
+    runs near midnight can't straddle a date boundary)."""
+    from datetime import datetime, timedelta
+    return (datetime.utcnow() - timedelta(days=offset)).replace(
+        hour=hour, minute=0, second=0, microsecond=0)
+
+
+def _ok(ms):
+    return {"connect_ms": ms, "ok": True, "probes": 3, "hits": 3}
+
+
+def test_daily_folds_each_utc_day_separately(client, db):
+    # today: three blocks, medians 0.2 / 0.4 / 0.3 -> day median 0.3
+    _seed(db, _day(0, 1), [{"port": 22, **_ok(0.2)}])
+    _seed(db, _day(0, 2), [{"port": 22, **_ok(0.4)}])
+    _seed(db, _day(0, 3), [{"port": 22, **_ok(0.3)}])
+    # yesterday: one block 0.9; plus a row two days back (out of window)
+    _seed(db, _day(1), [{"port": 22, **_ok(0.9)}])
+    _seed(db, _day(2), [{"port": 22, **_ok(9.9)}])
+
+    rows = client.get("/api/latency/daily?days=2").json()
+    assert [r["day"] for r in rows] == [_day(0).strftime("%Y-%m-%d"),
+                                        _day(1).strftime("%Y-%m-%d")]  # newest first
+    assert rows[0]["median_ms"] == pytest.approx(0.3)
+    assert rows[0]["scans"] == 3 and rows[0]["answered"] == 3
+    assert rows[1]["median_ms"] == pytest.approx(0.9)
+
+
+def test_daily_day_of_all_gaps_is_stated_none_not_zero(client, db):
+    _seed(db, _day(0, 5), [{"port": 631, "connect_ms": None,
+                            "ok": False, "probes": 3, "hits": 0}])
+    rows = client.get("/api/latency/daily?days=1").json()
+    assert len(rows) == 1
+    assert rows[0]["median_ms"] is None
+    assert rows[0]["samples"] == 1 and rows[0]["answered"] == 0  # gap counted
+
+
+def test_daily_empty_db_is_empty_list(client):
+    assert client.get("/api/latency/daily").json() == []
+
+
+def test_daily_counts_dedupe_ports_and_scans(client, db):
+    # one scan, three ports -> scans=1, ports=3, samples=3
+    t = _day(0, 8)
+    _seed(db, t, [{"port": 22, **_ok(0.1)},
+                  {"port": 53, **_ok(0.2)},
+                  {"port": 80, **_ok(0.3)}])
+    rows = client.get("/api/latency/daily?days=1").json()
+    assert rows[0]["scans"] == 1 and rows[0]["ports"] == 3
+    assert rows[0]["samples"] == 3
