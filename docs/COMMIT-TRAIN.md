@@ -65,8 +65,9 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Fri Dec 4 | S19b · `install.sh` one-command quickstart | SHIPPED (burned on date; proven end to end on this host: fresh clone → ./install.sh → boot on a scratch port → 31/31 smoke as a day-zero install → teardown. First live run failed on the missing venv machinery and the slice was rewritten around what that failure taught) | d89183b | Dec 4 |
 | Sat Dec 5 (light) | S19c · quickstart verified on clean venv | SHIPPED (burned on date; the clean path was made real and then proven: fresh clone at the commit → stdlib venv fails exactly as predicted (no ensurepip) → uv builds a genuine clean .venv (all four deps resolve inside it, zero system site-packages, pip seeded) → day-zero boot on a scratch port → 31/31 smoke → idempotent rerun reuses the same venv → teardown. No sudo was used; the system-python fallback stays a last resort, no longer this host's habit) | 9975f98 | Dec 5 |
 | Mon Dec 7 | S20a · CHANGELOG.md from commit history | SHIPPED (burned early, Dec 6; written from git log, not the ledger — all 55 cited hashes resolved against the real history before the commit, and the check caught a fabricated hash in the first draft, corrected to the true burn commit; held tags stated on the face; zero host facts) | ac35fbd | Dec 6 |
-| Tue Dec 8 | S20b · tag v0.7 (Bar-up-to-now) | HELD — gate read executed one day early (Dec 7) per the written plan: owner's downgrade line still absent, systemd half still 0d of 14, tags still v0.4-only; v0.7 cannot invert its way ahead of the chain, and no tag was created | — | Dec 7 |
+| Tue Dec 8 | S20b · tag v0.7 (Bar-up-to-now) | HELD — gate read executed one day early (Dec 7) and re-confirmed ON DATE today (Dec 8): owner's downgrade line still absent, systemd half still 0d of 14, tags still v0.4-only; v0.7 cannot invert its way ahead of the chain, and no tag was created | — | Dec 8 |
 | Wed Dec 9 | S34 · signal-flow: today vs yesterday medians | SHIPPED (burned early, Dec 7; whole-UTC-date folding with the gap-not-zero contract kept one level up; 4 new suite tests take the suite 57 → 61; live read 0.055 vs 0.054 ms — a flat day, stated as one; first backend change in 16 days, proven by post-restart curl) | a03b45d | Dec 7 |
+| Thu Dec 10 | S35 · machine events: uptime resets, reboots into Changes | SHIPPED (burned early, Dec 8; reboot inferred from uptime vs the wall gap since the last machine row — fires once, states its evidence, and cannot be tripped by a process bounce; the machine baseline is machine history, not the service/module baseline; unreadable uptime reads None (a stated gap), never a fake zero; 8 new tests take the suite 61 → 69; live proof post-restart: two app bounces in two days, zero machine events claimed) | d1e207f | Dec 8 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -1349,3 +1350,63 @@ same morning and the v0.6/v0.7 chain judges itself in sequence), the badge color
 against that morning's tree as the early-burn candidate — noting that the restart
 resets the uptime-reset evidence the slice will read, which is itself something the
 slice's first numbers will show.
+
+## Run — Dec 8 (thirty-second run; S35 burned early, and its first shipped number is a well-earned zero)
+
+Yesterday's plan promised a light run — three reads, the badge color, and S35 judged
+against the morning's tree. S35 was genuinely ready and burned early, so this run
+ships one real slice plus this stamp.
+
+- **S35 (`d1e207f`) — machine events enter the Changes feed.** A reboot cannot be
+  photographed, only inferred: if current uptime is smaller than the wall gap since
+  the previous machine row, a boot happened in between. The diff now asks exactly
+  that, records `machine_rebooted` once, and goes quiet — the next scan's uptime
+  already clears the gap. The process bounce of a deployment cannot trip it, because
+  restarting the app does not rewind /proc. `uptime_seconds` is diff fuel, never a
+  stored column and never a fake zero: unreadable reads None, and the machine
+  baseline is machine history, not the service/module baseline — a listenerless
+  host with a week of machine rows still reboots for real. The Guide's step-4
+  excerpt, which for eleven days disclosed that reboot detection was "not in this
+  diff yet," now shows what the shipped file actually does. Eight new tests take
+  the suite **61 → 69**. The live proof is the quiet kind and it counts: the feed
+  carries **zero** machine events across 489 changes — this host has not rebooted
+  in the 51 days of uptime the scanner has watched, and the two app restarts of the
+  last two days produced no false claim. Post-restart curl, not the test client
+  alone, states it.
+- **The soak clock ends its second run at ~24h — again by honest demand.** The
+  serving session of Dec 7 05:35:18 PT ran about a full day and was ended at
+  **05:36:11 PT** today because a backend slice touching the scan loop requires the
+  restart. Day 1 starts again at this stamp.
+- **The three reads, executed.** Owner's tests-only downgrade line still absent —
+  every grep hit remains wording awaiting the decision, none records it; `systemctl
+  is-enabled` still answers **not-found**, so the systemd half reads **0d of 14**
+  while the suite clock stands at **day 27 of 14** (69 green re-run today); `git tag`
+  still lists **v0.4 only** — v0.5 HELD, v0.6 HELD, and therefore **v0.7 stays
+  HELD**, with today's re-confirmation landing exactly on its Dec 8 row: the gate
+  read is now on-date, not early, and no tag was created.
+- **Badge read — Dec 7's open item, answered honestly.** `a03b45d` never collected
+  a check-run of its own: the workflow's concurrency group superseded its run the
+  moment the same morning's ledger stamp pushed behind it, and that HEAD —
+  `36cc57d` — completed **success** across all three jobs. The chain's color is
+  green; the skipped run is a CI housekeeping fact, not a failure. Today's
+  `d1e207f` was still in flight at the time of writing; its color belongs to the
+  next run's open read.
+- **Soak clock recorded honestly**: healthz ok (last scan seconds-old at the
+  post-restart read); 14 listeners (**−5 vs yesterday** — a count, no inventory);
+  **1072 trend hours (+24 exactly**, one fold); **489 change events (+6)** — part
+  of which is this run's own restart seen by the host's scanner as its port
+  flapped, a count, footnoted not smoothed.
+
+**Gates**: hygiene clean on the working tree, on the staged slice, and re-run at
+this stamp; suite **69**; smoke **31/31**; home **200**. Frontend built via
+`npm run build` (310.49 KB / 98.69 KB gzip), deployed via `deploy-static.sh`;
+uvicorn restarted via launch-8093.sh in a rebuilt `8093` session — two changed
+sides, both gates honored.
+
+Queue head: **real slices burned through Dec 10 — two rows ahead of the calendar**,
+with Dec 11–13 buffers behind. Tomorrow (Wed Dec 9): a light run — the three reads
+again (the run that finds the owner's line tags `v0.5` the same morning and the
+v0.6/v0.7 chain judges itself in sequence), the badge color of `d1e207f`, and a
+look at `machine_rebooted` in the live feed in case the host ever does what the
+slice listens for. Next real slice: **S36 (Dec 14, final sweep part 1: links +
+copy)**.
