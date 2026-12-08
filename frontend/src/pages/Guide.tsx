@@ -8,7 +8,9 @@ import { Fragment } from 'react'
 // S15c — review pass: every excerpt line is now verbatim from the shipped
 // file (inserted annotations removed, docstrings restored word-for-word),
 // the line count reads the truth (413, not "under 400"), and step 4 only
-// claims what detect_changes() actually does — reboot diffs are S35's job.
+// claims what detect_changes() actually does.
+// S35 — reboot inference landed in the diff; step 4 and the excerpt were
+// re-trimmed against the shipped file the same morning, as promised here.
 const EXCERPTS = {
   machine: `def scan_machine() -> dict:
     """Collect machine facts natively; each field independently falls back."""
@@ -94,6 +96,12 @@ const EXCERPTS = {
         for port, svc in prev_ports.items():
             if port not in new_ports:
                 db.add(Change(change_type="service_stopped", ...))
+
+    # S35: a reboot is inferred, never photographed. If no boot happened
+    # between scans, uptime is at least the gap since the last machine
+    # row; below that floor is a stated reset — one event.
+    if uptime_now is not None and uptime_now < gap_s:
+        db.add(Change(change_type="machine_rebooted", ...))
     db.commit()`,
 }
 
@@ -130,7 +138,7 @@ const STEPS: { n: string; title: string; body: string; ref: string; excerpt?: st
   {
     n: '4',
     title: 'Diff against yesterday',
-    body: 'A snapshot tells you what is; a diff tells you what happened. Before writing, compare this scan against the previous one and record only what moved: a listener appeared, a listener vanished, a resident flipped live/stopped. The first-ever scan records nothing — a baseline is not an event — or every restart floods the feed with noise. (Reboot detection is deliberately not in this diff yet — a feed that omits a future event beats one that pretends.)',
+    body: 'A snapshot tells you what is; a diff tells you what happened. Before writing, compare this scan against the previous one and record only what moved: a listener appeared, a listener vanished, a resident flipped live/stopped. The first-ever scan records nothing — a baseline is not an event — or every restart floods the feed with noise. Since S35 the machine itself can appear too: an uptime smaller than the gap since the last scan can only mean a boot happened in between, so the feed states one reboot and never re-tells it. A process restart does not qualify — bouncing the app does not rewind the machine clock.',
     ref: 'core.detect_changes()',
     excerpt: EXCERPTS.diff,
   },

@@ -9,7 +9,9 @@ router = APIRouter(prefix="/api/changes", tags=["changes"])
 
 # S26 — synthetic events, one per detected kind. entity_id is a port
 # label for service events and a module id for resident events —
-# exactly the two axes the Changes feed filters on (S16a).
+# exactly the axes the Changes feed filters on (S16a). S35 adds the
+# machine kind: a reboot, inferred when uptime falls below the gap
+# since the previous scan. Nothing here is read from the serving host.
 EXAMPLE_ROWS = [
     {
         "id": 8891,
@@ -37,6 +39,16 @@ EXAMPLE_ROWS = [
         "description": "Model server is now stopped",
         "old_value": {"status": "live"},
         "new_value": {"status": "stopped"},
+    },
+    {
+        "id": 8889,
+        "timestamp": "2026-01-13T04:11:07.123456",
+        "change_type": "machine_rebooted",
+        "entity_type": "machine",
+        "entity_id": "machine",
+        "description": "machine rebooted — uptime reset to 41s",
+        "old_value": {"uptime_days": 26, "scan_age_seconds": 30},
+        "new_value": {"uptime_seconds": 41.3},
     },
 ]
 

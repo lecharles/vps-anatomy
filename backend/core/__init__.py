@@ -168,10 +168,17 @@ def scan_machine() -> dict:
         pass
 
     uptime_days = 0
+    # S35 — second-resolution uptime feeds the reboot diff (detect_changes).
+    # Unlike the display fields it reads None when /proc/uptime cannot be
+    # parsed, not 0: a stated gap. A fake zero here would claim a reboot
+    # that never happened, and the feed's whole contract is saying too
+    # little, never too much.
+    uptime_seconds = None
     try:
         with open("/proc/uptime") as f:
             secs = float(f.read().split()[0])
         uptime_days = int(secs // 86400)
+        uptime_seconds = round(secs, 1)
     except Exception:
         pass
 
@@ -191,6 +198,7 @@ def scan_machine() -> dict:
         "disk_total_gb": disk_total_gb,
         "disk_used_gb": disk_used_gb,
         "uptime_days": uptime_days,
+        "uptime_seconds": uptime_seconds,
         "ip_public": ip_public,
     }
 
@@ -367,6 +375,33 @@ def detect_changes(db: Session, machine: dict, services: list, modules: list):
                 new_value={"status": mod["status"]},
             ))
 
+    # S35 — machine events: a reboot is inferred, never photographed.
+    # The machine cannot raise an event about its own boot (nothing is
+    # running yet), so the diff asks the opposite question: could this
+    # uptime have been reached without a boot in between? If no reboot
+    # happened, current uptime is at least the seconds elapsed since the
+    # previous machine row. Uptime below that floor is a stated reset —
+    # one event, because the next scan's uptime already clears the gap.
+    # App restarts never trip it: process bounces do not rewind /proc.
+    # The machine baseline is the previous machine row itself, not the
+    # service/module baseline: a host with zero listeners still has a
+    # machine history, and a reboot on it is real, not seed noise.
+    prev_machine = db.query(MachineState).order_by(
+        MachineState.timestamp.desc()).first()
+    uptime_now = machine.get("uptime_seconds") if machine else None
+    if (prev_machine is not None and prev_machine.timestamp is not None
+            and uptime_now is not None):
+        gap_s = max((datetime.utcnow() - prev_machine.timestamp).total_seconds(), 0.0)
+        if uptime_now < gap_s:
+            db.add(Change(
+                change_type="machine_rebooted", entity_type="machine",
+                entity_id="machine",
+                description=f"machine rebooted — uptime reset to {int(uptime_now)}s",
+                old_value={"uptime_days": prev_machine.uptime_days,
+                           "scan_age_seconds": int(gap_s)},
+                new_value={"uptime_seconds": uptime_now},
+            ))
+
     db.commit()
 
 
@@ -383,7 +418,8 @@ async def scan_loop():
             detect_changes(db, machine_data, services_data, modules_data)
             # One shared timestamp per scan: the routers group by timestamp.
             now = datetime.utcnow()
-            db.add(MachineState(timestamp=now, **machine_data))
+            db.add(MachineState(timestamp=now, **{
+                k: v for k, v in machine_data.items() if k != "uptime_seconds"}))
             for svc in services_data:
                 db.add(ServiceState(timestamp=now, **svc))
             for mod in modules_data:

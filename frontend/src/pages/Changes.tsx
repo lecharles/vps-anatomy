@@ -11,11 +11,13 @@ const TYPE_CLASS: Record<string, string> = {
   service_started: 'started', module_started: 'started',
   service_stopped: 'stopped', module_stopped: 'stopped',
   module_updated: 'updated', machine_changed: 'updated',
+  machine_rebooted: 'updated',
 }
 const TYPE_LABEL: Record<string, string> = {
   service_started: 'up', service_stopped: 'down',
   module_started: 'live', module_stopped: 'stopped',
   module_updated: 'update', machine_changed: 'change',
+  machine_rebooted: 'reboot',
 }
 const ENTITY_LABEL: Record<string, string> = {
   service: 'listeners', module: 'residents', machine: 'machine',
