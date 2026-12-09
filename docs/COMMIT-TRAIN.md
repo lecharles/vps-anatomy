@@ -1410,3 +1410,63 @@ v0.6/v0.7 chain judges itself in sequence), the badge color of `d1e207f`, and a
 look at `machine_rebooted` in the live feed in case the host ever does what the
 slice listens for. Next real slice: **S36 (Dec 14, final sweep part 1: links +
 copy)**.
+
+
+## Run — Dec 9 (thirty-third run; a light day as planned, and yesterday's quiet contract survived its first noisy one)
+
+Yesterday's plan named three things — the three reads, the badge color of
+`d1e207f`, and a look at `machine_rebooted` in the live feed — and all three
+were executed against the host. No slice burned: the queue is two rows ahead of
+the calendar (real slices through Dec 10; Dec 11–13 are buffers), and a final
+sweep judged against a tree with three days left on the clock would be a sweep
+that has to be re-run.
+
+- **The three reads, executed.** Owner's tests-only downgrade line still absent —
+  re-grepped across the tree today (the constitution file, roadmap, readme,
+  changelog, release notes): every hit remains wording *awaiting* the decision,
+  none records it; `systemctl is-enabled` still answers **not-found** (exit 4),
+  so the systemd half reads **0d of 14** while the suite clock stands at
+  **day 28 of 14** (69 green re-run today); `git tag` (remote-verified) still
+  lists **v0.4 only** — v0.5 HELD, v0.6 HELD, v0.7 HELD, no tag created.
+  Notable today: the v0.5 row's own fallback date — *14 days after a real
+  enable, ~Dec 9 earliest* — **is** this morning, and its clock never started:
+  no enable ever happened, so the date arrives with 0d of 14. One human line
+  is now the only live path to v0.5, and the v0.6/v0.7 chain waits behind it.
+- **Badge read — Dec 8's open item closed.** GitHub's check-run API shows
+  hygiene, backend, frontend **all success** on `d1e207f`, and all three green
+  on the current pushed HEAD `3539139` as well. The README's color is
+  re-proven, not inherited; this stamp's own HEAD's color belongs to the next
+  run per the standing rule.
+- **The machine-event read, and the day chose to test it.** Today the feed
+  logged **255** change events — the largest single-day count since the feed
+  exists (the previous peaks were 94 and 100) — almost all of it a burst of
+  short-lived unattributed listeners: 117 distinct ones came and went across a
+  few hours, then fell quiet in the ~25 minutes before this read. Through all
+  of that, `machine_rebooted`: **still zero**. That is the slice's honesty
+  claim under its first real pressure — service churn of any size cannot
+  fabricate a boot, because nothing rewound /proc: the host's own uptime read
+  52.9 days the whole time. The busiest day in the log is exactly the day the
+  new inference stayed silent, and the silence was read from the live feed,
+  not asserted from the test client.
+- **Soak clock recorded honestly**: the serving session of Dec 8 05:36:11 PT
+  is ~24h old — **day 2**; healthz ok, scanner seconds-fresh; **20** listeners
+  (**+6** vs yesterday's 14 — a count, no inventory; part of the rise is
+  today's own burst, already fading); **1072 trend hours (±0** — no fold landed
+  inside this window: the newest archived hour is Dec 8 12:00Z and the Dec 9
+  UTC day has not closed, so the flat number is a schedule fact, not a stall);
+  **744 change events (+255** — the burst, stated with its shape, count only).
+- **No runtime drift**: nothing but this ledger file moves; no build, no
+  restart, the measured session untouched.
+
+**Gates**: hygiene clean on the working tree and re-run on the staged stamp;
+suite **69**; smoke **31/31**; home **200**.
+
+Queue head: **real slices burned through Dec 10 — two rows ahead of today**.
+Tomorrow (Thu Dec 10): light again — the three reads (the run that finds the
+owner's line tags `v0.5` the same morning and the v0.6/v0.7 chain judges itself
+in sequence), the badge color of this stamp's HEAD, whether the listener burst
+resumed or died with the evening, and the **Dec 9 fold check**: when today's
+UTC day closes, its archived hour will carry the burst's peak — a number worth
+reading before it folds and stating as it finds it. Next real slice: **S36
+(Dec 14, final sweep part 1: links + copy)**, best judged against a tree with
+the sweep's own horizon in view, not three days early.
