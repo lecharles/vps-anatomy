@@ -47,7 +47,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Wed Nov 11 | S22 · Lesson 5 refresh with probe + trends data cited | SHIPPED | 5e7a4e6 | Nov 16 |
 | Thu Nov 12 | S23 · Architecture tier live counts (services/modules per tier) | SHIPPED | 44f3bb0 | Nov 16 |
 | Fri Nov 13 | S24 · module detail mini-sparkline per resident | SHIPPED | 2644a73 | Nov 17 |
-| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1; tests half true since Nov 25, root session outstanding. Tags the day Carlos records the downgrade; otherwise 14 days after a real enable (~Dec 9 earliest). **Fallback date now passed**: the Dec 10 read finds the enable clock still 0d of 14 — the date arrived with a clock that never started; one owner line remains the only live path | — | Dec 10 |
+| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1; tests half true since Nov 25, root session outstanding. Tags the day Carlos records the downgrade; otherwise 14 days after a real enable (~Dec 9 earliest). **Fallback date now passed**: the Dec 11 read finds the enable clock still 0d of 14 — the date arrived two days ago with a clock that never started; one owner line remains the only live path | — | Dec 11 |
 | Mon Nov 16 | S25 · docs audit: README claims vs behavior, fix deltas | SHIPPED | ff009d2 | Nov 17 |
 | Tue Nov 17 | S26 · OpenAPI cleanup: examples per endpoint | SHIPPED | e27fd2c | Nov 17 |
 | Wed Nov 18 | S27 · trends CSV export endpoint | SHIPPED | 076aa2e | Nov 18 |
@@ -1546,3 +1546,60 @@ color, whether the archive's Dec 9 peak rose once the heavy hours fold, and
 one more quiet day of listeners before S36. Next real slice: **S36 (Dec 14,
 final sweep part 1: links + copy)**. The run that finds the owner's line tags
 `v0.5` the same morning.
+
+## Run — Dec 11 (thirty-fifth run; the buffer day the last two runs planned, executed as written — including the one forecast that declined to come true)
+
+- **The three reads, executed.** Owner's tests-only downgrade line still
+  absent — re-grepped today across the committed tree and the full off-repo
+  constitution (`grep -c` on the constitution: zero hits of the word at all;
+  every tree hit is either this ledger's own awaiting-note or vendored
+  dependency strings, nothing records a decision); `systemctl is-enabled`
+  still answers **not-found** (exit 4), so the systemd half reads **0d of
+  14** while the suite clock stands at **day 30 of 14** (69 green re-run
+  today, 1.29s); `git ls-remote --tags` still lists **v0.4 only** — v0.5
+  HELD, v0.6 HELD, v0.7 HELD, no tag created, and the fallback date is now
+  two days behind the enable clock that never started.
+- **Badge closed.** GitHub's check-run API shows hygiene, backend, frontend
+  **all success** on `2294129` — yesterday's stamp is today's pre-run HEAD,
+  so the README's color is re-proven at the commit it points at, not
+  inherited. This stamp's own color belongs to the next run.
+- **The rising-peak read — a forecast resolved by not happening.** Yesterday
+  wrote that Dec 9's eleven still-unfolded hours included the day's heaviest,
+  so the archive's peak "may still rise." It did not. Dec 9 is now fully
+  folded (**24 of 24** hours in the archive), and the peak stands where the
+  first thirteen hours put it: **47 listeners at 10:00Z**, with the burst's
+  core hour folding to 43 (13:00Z) and the adjacent hour to 35 — nothing in
+  the late twelve hours beats 47. Dec 8's best of 15 stays comfortably
+  second-worst. The busiest hour in the archive remains Dec 9 morning, and
+  the honest note is this: a prediction about unarchived data was tested
+  against the data once it arrived, and the test said no.
+- **Quiet day, with one closing correction.** Dec 10 closed at **8** change
+  events, not yesterday's 7-so-far: the one late arrival was the partner
+  *start* to the already-read 13:32Z stop, 60 seconds after the read — the
+  pair completed, the day died. Today (Dec 11, through 13:30Z) reads **8**
+  events: a three-port start/stop echo inside a 60-second window at
+  07:54Z — the same shape as Dec 10's 01:00Z echo, and a form that recurred
+  throughout Dec 9's burst — and one single-port stop→start pair at
+  11:54/11:55Z. Counts and shapes only, no inventories. Listeners hold at **17 (−0 vs yesterday)**.
+- **The machine read, still silent.** `machine_rebooted`: **zero** through
+  the burst, through the echoes, through the quiet. Uptime reads **54.9
+  days**, unbroken.
+- **Soak clock recorded honestly**: the serving session of Dec 8 05:36:11 PT
+  is ~72h old — day 3; healthz ok, scanner seconds-fresh (12.8s at read
+  time); **17** listeners (count only); **1120 trend hours (+24** exactly —
+  one fold, newest archived hour Dec 10 12:00Z, the ~25h lag holding to the
+  hour); **855 change events (+9** — 1 closing the Dec 10 pair, 8 today,
+  stated with their shapes).
+- **No runtime drift**: nothing but this ledger file and its M2 last-check
+  cell move; no build, no restart, the measured session untouched.
+
+**Gates**: hygiene clean on the working tree and re-run on the staged stamp;
+suite **69**; smoke **31/31**; home **200**.
+
+Queue head: the **Dec 11 buffer row is met on the date**; calendar buffers
+(Sat Dec 12, Sun Dec 13) sit between here and **S36 (Dec 14, final sweep
+part 1: links + copy)**, which stays in queue order — the run that judged it
+said it is best read with its horizon in view, not three days early. Next
+run: light — the three reads, this stamp's badge color, and one more quiet
+listener day. The run that finds the owner's line tags `v0.5` the same
+morning.
