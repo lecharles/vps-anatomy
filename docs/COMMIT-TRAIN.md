@@ -47,7 +47,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Wed Nov 11 | S22 · Lesson 5 refresh with probe + trends data cited | SHIPPED | 5e7a4e6 | Nov 16 |
 | Thu Nov 12 | S23 · Architecture tier live counts (services/modules per tier) | SHIPPED | 44f3bb0 | Nov 16 |
 | Fri Nov 13 | S24 · module detail mini-sparkline per resident | SHIPPED | 2644a73 | Nov 17 |
-| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1; tests half true since Nov 25, root session outstanding. Tags the day Carlos records the downgrade; otherwise 14 days after a real enable (~Dec 9 earliest). **Fallback date now passed**: the Dec 11 read finds the enable clock still 0d of 14 — the date arrived two days ago with a clock that never started; one owner line remains the only live path | — | Dec 11 |
+| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1; tests half true since Nov 25, root session outstanding. Tags the day Carlos records the downgrade; otherwise 14 days after a real enable (~Dec 9 earliest). **Fallback date now passed**: the Dec 12 read finds the enable clock still 0d of 14 — the date arrived three days ago with a clock that never started; one owner line remains the only live path | — | Dec 12 |
 | Mon Nov 16 | S25 · docs audit: README claims vs behavior, fix deltas | SHIPPED | ff009d2 | Nov 17 |
 | Tue Nov 17 | S26 · OpenAPI cleanup: examples per endpoint | SHIPPED | e27fd2c | Nov 17 |
 | Wed Nov 18 | S27 · trends CSV export endpoint | SHIPPED | 076aa2e | Nov 18 |
@@ -1603,3 +1603,63 @@ said it is best read with its horizon in view, not three days early. Next
 run: light — the three reads, this stamp's badge color, and one more quiet
 listener day. The run that finds the owner's line tags `v0.5` the same
 morning.
+
+## Run — Dec 12 (thirty-sixth run; a light buffer day whose only broken thing was broken by this run, and the two-day streak of closing corrections completes)
+
+- **The three reads, executed.** Owner's tests-only downgrade line still
+  absent — the off-repo constitution re-grepped at word level today: still
+  **zero hits** of the word anywhere in it; every tree hit remains this
+  ledger's own awaiting-note, nothing records the decision;
+  `systemctl is-enabled` still answers **not-found** (exit 4), so the
+  systemd half reads **0d of 14** while the suite clock stands at
+  **day 31 of 14** (69 green re-run today); `git ls-remote --tags` still
+  lists **v0.4 only** — v0.5 HELD, v0.6 HELD, v0.7 HELD, no tag created,
+  and the fallback date now sits three days behind a clock that never
+  started.
+- **Badge closed.** The check-run API shows hygiene, backend, frontend
+  **all success** on `e736837` — yesterday's stamp is today's pre-run HEAD,
+  the badge color re-proven at the commit it points at. This stamp's own
+  color belongs to the next run.
+- **Second closing correction in two days.** Dec 11 ended at **10** change
+  events, not the 8 read at the stamp: a single-port stop→start pair landed
+  ~11 minutes after the read, 30 seconds apart — the same completion shape
+  that corrected Dec 10 from 7 to 8. The pattern is now established: the
+  day's last pair tends to arrive after the day's read, so every closed-day
+  number in this ledger is a re-read, not an inheritance. Today (Dec 12,
+  through the read) stands at **0** events — quiet since yesterday's 13:42Z
+  pair, the longest silence since before the burst. Listeners hold at
+  **17 (−0 vs yesterday)**.
+- **The machine read, still silent.** `machine_rebooted`: **zero** — now
+  through a burst, two echoes, and three consecutive quiet reads. Uptime
+  **55.9 days**, unbroken.
+- **The archive, re-read.** **+24 exactly** to **1144** hours, newest
+  archived hour Dec 11 12:00Z, the ~25h lag holding to the hour. The
+  archived peak re-reads unchanged: **47** at Dec 9 10:00Z, next-best 43 —
+  the fold keeps Dec 9's morning as the busiest hour on record.
+- **"Fix whatever broke" — executed honestly: the only broken thing found
+  today was broken by this run.** A probe connected to a path where no
+  database lived, and SQLite dutifully created an empty file beside the
+  real data directory. Caught at the read, removed the same minute, and
+  verified: the serving database was never touched, both stores sit in
+  gitignore, and the working tree stayed clean throughout. Nothing on the
+  host had broken; healthz ok, scanner seconds-fresh (13.7s at read time),
+  home 200. Stated not smoothed, because a buffer row that reads "fix
+  whatever broke" should also report when the answer is one's own doing.
+- **Soak clock recorded honestly**: the serving session of Dec 8 05:36:11
+  PT is ~96h old — day 4; **17** listeners (count only); **857 change
+  events (+2** — both belong to Dec 11's close, stated with their shape);
+  **1144 trend hours (+24**, one fold).
+- **No runtime drift**: nothing but this ledger file and its M2 last-check
+  cell move; no build, no restart, the measured session untouched.
+
+**Gates**: hygiene clean on the working tree and re-run on the staged
+stamp; suite **69**; smoke **31/31**; home **200**; docs-only — no build,
+no restart.
+
+Queue head: the **Dec 12 light-buffer row is met on the date**; one
+calendar buffer (Sun Dec 13) stands between here and **S36 (Dec 14, final
+sweep part 1: links + copy)**, which stays in queue order per its own
+judgment note. Next run: light again — the three reads, this stamp's
+badge color, and whether the quiet holds or the closing-pair pattern
+strikes a third time. The run that finds the owner's line tags `v0.5`
+the same morning.
