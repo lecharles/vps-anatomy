@@ -39,7 +39,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Tue Nov 3 | S15b · guide code excerpts (machine, ss, modules, diff) | SHIPPED | 5ab6579 | Nov 14 |
 | Wed Nov 4 | S15c · guide review + linked from Lesson 3 | SHIPPED | 1d733a8 | Nov 15 |
 | Thu Nov 5 | S16a · Changes feed filter chips (type · entity) | SHIPPED | 818ce6c | Nov 15 |
-| Fri Nov 6 | **G1 · Trust soak checkpoint** | HELD — decision day Nov 25: tests half now TRUE (suite 14 days old, 57 green); systemd half 0d of 14 — the unit was never enabled, so its soak clock never started; tests-only downgrade is Carlos's call | — | Nov 25 |
+| Fri Nov 6 | **G1 · Trust soak checkpoint** | HELD — decision day Nov 25: tests half now TRUE (suite 14 days old, 57 green); systemd half 0d of 14 — the unit was never enabled, so its soak clock never started; tests-only downgrade is the owner's call | — | Nov 25 |
 | Sat Nov 7 (light) | S16b · change events link to affected module pages | SHIPPED | 441a10b | Nov 15 |
 | Sun Nov 8 (light) | S17a · contrast audit: tokens vs AA in all three themes | SHIPPED | d8307c0 | Nov 15 |
 | Mon Nov 9 | S17b · focus rings + keyboard nav between lessons | SHIPPED | 23f3254 | Nov 16 |
@@ -47,7 +47,7 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Wed Nov 11 | S22 · Lesson 5 refresh with probe + trends data cited | SHIPPED | 5e7a4e6 | Nov 16 |
 | Thu Nov 12 | S23 · Architecture tier live counts (services/modules per tier) | SHIPPED | 44f3bb0 | Nov 16 |
 | Fri Nov 13 | S24 · module detail mini-sparkline per resident | SHIPPED | 2644a73 | Nov 17 |
-| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1; tests half true since Nov 25, root session outstanding. Tags the day Carlos records the downgrade; otherwise 14 days after a real enable (~Dec 9 earliest). **Fallback date now passed**: the Dec 13 read finds the enable clock still 0d of 14 — the date arrived four days ago with a clock that never started; one owner line remains the only live path | — | Dec 13 |
+| Sat Nov 14 (light) | **M2 · tag v0.5 (Trust complete)** | HELD — same halves as G1; tests half true since Nov 25, root session outstanding. Tags the day the owner records the downgrade; otherwise 14 days after a real enable (~Dec 9 earliest). **Fallback date now passed**: the Dec 13 read finds the enable clock still 0d of 14 — the date arrived four days ago with a clock that never started; one owner line remains the only live path | — | Dec 13 |
 | Mon Nov 16 | S25 · docs audit: README claims vs behavior, fix deltas | SHIPPED | ff009d2 | Nov 17 |
 | Tue Nov 17 | S26 · OpenAPI cleanup: examples per endpoint | SHIPPED | e27fd2c | Nov 17 |
 | Wed Nov 18 | S27 · trends CSV export endpoint | SHIPPED | 076aa2e | Nov 18 |
@@ -215,7 +215,7 @@ recorded here instead: scanner continuously recording through 506
 archived hours, healthz ok at 24.6s staleness, tmux session up since
 Nov 13, suite 45 green, smoke 20/20 before and after every slice this
 run. G1 fires either when root enables the unit + 2 weeks pass, or is
-downgraded by Carlos to "tests-only soak" once the suite reaches 14 days
+downgraded by the owner to "tests-only soak" once the suite reaches 14 days
 (Nov 25).
 
 Queue head after this run: **S17b** (focus rings + keyboard nav), then
@@ -668,8 +668,8 @@ is-enabled vps-anatomy.service` still answers `not-found` (enable awaits
 one interactive root session; no passwordless sudo here), `git tag` holds
 only `v0.4`, and the suite turns 13 days old today — day 14 is **tomorrow
 (Nov 25), the scheduled decision day**. The train will not fire the gate
-on its own: the systemd half needs one of Carlos's interactive sessions,
-and the tests-only downgrade (the Nov 15 note's alternative) is Carlos's
+on its own: the systemd half needs one of the owner's interactive sessions,
+and the tests-only downgrade (the Nov 15 note's alternative) is the owner's
 call to make in the ledger. Earliest tag remains Nov 25.
 
 **Soak clock**: the 8093 session is unbroken since Nov 21 05:35 PT —
@@ -712,16 +712,16 @@ the host, not against the ledger:
   of systemd + tests holding" — cannot be true before ~Dec 9 even if root
   enables tomorrow.
 - **The train did not fire itself.** The Nov 15 note's second path was
-  "downgraded by Carlos to 'tests-only soak' once the suite reaches 14
-  days (Nov 25)", and the Nov 24 note assigned that call to Carlos in the
+  "downgraded by the owner to 'tests-only soak' once the suite reaches 14
+  days (Nov 25)", and the Nov 24 note assigned that call to the owner in the
   ledger. No such line exists in the tree; self-declaring one's own
   precondition met is the exact fake the rules forbid. **M2/G1 stay HELD.**
-  The decision is now one line deep on Carlos's side: record the
+  The decision is now one line deep on the owner's side: record the
   tests-only downgrade and the next run tags `v0.5` the same day; or one
   root enable starts a real systemd soak whose honest clock runs 14 days
   from the enable (~Dec 9 tag).
 - **G2 (Nov 27) depends on this call**: tags don't invert — v0.6 cannot
-  rise before v0.5. Unless Carlos's line lands first, the Nov 27 run holds
+  rise before v0.5. Unless the owner's line lands first, the Nov 27 run holds
   G2 too, and says so.
 
 Per the Nov 24 written plan — "burns S18a early if the decision lands
@@ -775,7 +775,7 @@ interim rows are buffers and one gate that waits on a human, not on work.
 Next real slice: **S18b** (Dec 1 — hygiene into CI; with `ci.yml` existing
 it is a small honest diff, not a ceremony). Next run (Sat Nov 26,
 Thanksgiving buffer): daily push = soak-and-audit stamp; re-check
-`systemctl` + `git tag` against the host, watch the ledger for Carlos's
+`systemctl` + `git tag` against the host, watch the ledger for the owner's
 M2/G1 line — if it is there, `v0.5` gets tagged and pushed that same run;
 no manufactured busywork.
 
@@ -787,7 +787,7 @@ against code, re-checks the two host facts the held gate rests on, and
 waits honestly. Executed as written; **the daily push is this stamp and
 nothing invented**.
 
-- **M2/G1: still HELD, and the wait is still Carlos-shaped.** `git log`
+- **M2/G1: still HELD, and the wait is still owner-shaped.** `git log`
   since `ad5559d` is empty (local main == origin/main at run start), so
   the tests-only downgrade line does not exist in the tree; self-declaring
   a precondition met remains forbidden. Host re-check, not memory:
@@ -825,7 +825,7 @@ nothing invented**.
 Queue head: **through Nov 30 burned**, five rows ahead of today, the lead
 composed entirely of buffers and the one human-blocked gate. Next real
 slice: **S18b** (Dec 1 — hygiene into CI). Next run (Fri Nov 27, G2 row):
-re-check `systemctl` + `git tag` + the ledger for Carlos's line — if the
+re-check `systemctl` + `git tag` + the ledger for the owner's line — if the
 downgrade landed, tag `v0.5`, then judge v0.6 against G2's own terms the
 same run; if not, stamp the hold again, no manufactured work.
 
@@ -837,7 +837,7 @@ the train can actually write. Executed exactly that way.
 
 - **G2 tag: HELD, per the Nov 26 plan, re-checked not remembered.** The
   owner's tests-only downgrade line still does not exist in the tree —
-  every "Carlos/downgrade" grep hit is a note *awaiting* the decision, and
+  every "owner/downgrade" grep hit is a note *awaiting* the decision, and
   zero commits landed since `c71765f`; `systemctl is-enabled` still answers
   **not-found** (the systemd half reads 0d of 14, unchanged); `git tag`
   still lists **v0.4 only**. Tags don't invert — v0.6 cannot rise before

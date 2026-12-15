@@ -1,5 +1,24 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useApi } from '../hooks/useApi'
+
+// S36 — deep-link anchors finally land. /lessons#lesson-N is cross-linked
+// from four pages (Changes, Signal Flow, Data Flow, Module Detail),
+// but in an SPA the browser's one-shot fragment scroll runs BEFORE React
+// mounts, so every one of those links silently landed at the top. Read
+// the router hash on mount and after any hash change; a hash naming no
+// visible lesson stays a no-op (a filtered page must not fake a jump).
+function useAnchorScroll() {
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (el) {
+      el.scrollIntoView({ block: 'start' })
+      el.focus({ preventScroll: true })
+    }
+  }, [hash])
+}
 
 // S28 — tiny client-side lesson search. The index IS the rendered page:
 // each lesson's textContent is read from its article, so copy edits can
@@ -51,6 +70,7 @@ function LiveChip({ n, title }: { n: number | null; title: string }) {
 // Focus moves with the ring the CSS gives every tabbable element,
 // never a silent scroll — the reader always knows where they landed.
 export default function Lessons() {
+  useAnchorScroll()
   const { data: m } = useApi<Machine>('/api/machine/')
   const { data: svcs } = useApi<Service[]>('/api/services/', 30000)
   const { data: lat } = useApi<LatSample[]>('/api/latency/', 30000)
@@ -188,7 +208,7 @@ export default function Lessons() {
         </ul>
         <p>
           A server like this is useful <em>because</em> it's boring: one address, one clock, one filesystem, always on.
-          The interesting part is what people build on top — which is Lessons 2 through 5.
+          The interesting part is what people build on top — which is Lessons 2 through 6.
         </p>
         <div className="takeaway"><b>Takeaway</b> An AI server is still a computer first: cores, RAM, disk, uptime. Everything later in this course inherits those limits.</div>
         {navRow(0)}
@@ -242,7 +262,7 @@ export default function Lessons() {
           (databases, queues, workflow engines) into containers; <strong>cron</strong> wakes jobs on a schedule —
           like the dashboards that regenerate hourly.
         </p>
-        <div className="takeaway"><b>Takeaway</b> Ask "what's listening, and on which interface?" — the answer is a near-complete map of any server. That question is literally this app's scanner, and <a href="/guide">the build-your-own guide</a> walks its five functions step by step.</div>
+        <div className="takeaway"><b>Takeaway</b> Ask "what's listening, and on which interface?" — the answer is a near-complete map of any server. That question is literally this app's scanner, and <Link to="/guide">the build-your-own guide</Link> walks its five functions step by step.</div>
         {navRow(2)}
       </article>
 

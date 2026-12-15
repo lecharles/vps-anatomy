@@ -31,7 +31,7 @@ Standing rules:
   every daily-train (05:00) and before any manual deploy. Local output only.
 - Unit: pytest fixtures over the scanner — S11a–c (Oct 21–23).
 - End-to-end: full user path in a real browser (load page, live data renders,
-  theme switch, `/docs`). Carlos runs these manually against the staging URL;
+  theme switch, `/docs`). The owner runs these manually against the staging URL;
   the written E2E checklist landed with S18a → `docs/E2E-CHECKLIST.md`, so
   CI can adopt it later.
 

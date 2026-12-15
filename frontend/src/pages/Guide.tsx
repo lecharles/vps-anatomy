@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { Link } from 'react-router-dom'
 
 // S15a — the "build your own scanner" guide. The skeleton is lifted
 // straight from backend/core/: five small functions, plain dict in/out,
@@ -11,6 +12,11 @@ import { Fragment } from 'react'
 // claims what detect_changes() actually does.
 // S35 — reboot inference landed in the diff; step 4 and the excerpt were
 // re-trimmed against the shipped file the same morning, as promised here.
+// S36 — final copy sweep: the visible line-count claim re-measured against
+// the tree (413 had drifted to 449 since S35) and the function framing
+// re-counted against the shipped file — the five functions in
+// core/__init__.py are three scanners, the diff, and the loop; the latency
+// probes and the retention job are separate modules next door.
 const EXCERPTS = {
   machine: `def scan_machine() -> dict:
     """Collect machine facts natively; each field independently falls back."""
@@ -155,7 +161,7 @@ export default function Guide() {
     <div>
       <div className="page-head">
         <h1>Build your own scanner</h1>
-        <p className="sub">This dashboard's whole domain logic is five functions in one file — 413 lines that read like a checklist. Here is the skeleton, generic by construction: it teaches the shape of the thing, and none of it can leak your machine.</p>
+        <p className="sub">This dashboard's whole domain logic is five plain functions — three scanners, the diff, and the loop that runs them, in one 449-line file that reads like a checklist — with the latency probes and a small retention job in modules next door. Here is the skeleton, generic by construction: it teaches the shape of the thing, and none of it can leak your machine.</p>
       </div>
 
       <section>
@@ -210,7 +216,7 @@ export default function Guide() {
         </div>
       </section>
 
-      <p className="seealso">Read the real thing: <a href="https://github.com/lecharles/vps-anatomy/blob/main/backend/core/__init__.py" target="_blank" rel="noreferrer">backend/core/__init__.py ↗</a> · <a href="/architecture">Architecture</a> · <a href="/lessons">Lessons</a></p>
+      <p className="seealso">Read the real thing: <a href="https://github.com/lecharles/vps-anatomy/blob/main/backend/core/__init__.py" target="_blank" rel="noreferrer">backend/core/__init__.py ↗</a> · <Link to="/architecture">Architecture</Link> · <Link to="/lessons">Lessons</Link></p>
     </div>
   )
 }
