@@ -121,9 +121,9 @@ Unassigned days are buffer/soak. Weekends marked (light) are small work.
 | Fri Dec 11 | buffer |
 | Sat Dec 12 (light) | buffer: fix whatever broke |
 | Sun Dec 13 | buffer |
-| Mon Dec 14 | S36 · final sweep part 1: links + copy |
-| Tue Dec 15 | S37 · final sweep part 2: schema + Swagger examples |
-| Wed Dec 16 | S38 · v1.0 release notes draft |
+| Mon Dec 14 | S36 · final sweep part 1: links + copy — done (committed Dec 15 by the run that finished the dead run's tree; booked Dec 16) |
+| Tue Dec 15 | S37 · final sweep part 2: schema + Swagger examples — done (burned Dec 16, late: the writing run died before committing; null-gap examples re-seated after the OpenAPI sanitizer, five new tests, suite 69→74, post-restart live proof) |
+| Wed Dec 16 | S38 · v1.0 release notes draft — done (burned on date; v1.0.0 body drafted with every cited hash resolved against the log, held tags stated not skipped) |
 | Thu Dec 17 | S39 · freeze prep: last pass, candidates tagged |
 | **Fri Dec 18** | **G3 · v1.0.0 tag + release + pinned demo** |
 | Dec 19 – Jan 4 | holiday freeze (cron skips; backlog note below) |

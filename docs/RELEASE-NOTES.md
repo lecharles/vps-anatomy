@@ -1,7 +1,7 @@
 # Release Notes
 
-Stub landed with the G2 calendar row (Nov 27): the words the Depth milestone
-shipped, written down before any tag can carry them. Read the status line
+Stub landed with the G2 calendar row (Nov 27); the v1.0 body was drafted
+with S38 (Dec 16), two days before its gate. Read the status line
 first — **the only tag that exists today is `v0.4`**. Nothing in this file
 claims a release that `git tag` does not show.
 
@@ -10,6 +10,8 @@ claims a release that `git tag` does not show.
 | v0.4 | **TAGGED** — History + Trust, Nov 12 |
 | v0.5 | DRAFT — waits on the Trust soak decision (see below) |
 | v0.6 | DRAFT — Depth is complete in code; the tag waits on v0.5, because tags don't invert |
+| v0.7 | DRAFT — Bar-up-to-now; gate read Dec 8 found it held behind the same two decisions |
+| v1.0 | **DRAFTED Dec 16** — the body below is written; the tag, the release, and the pinned demo fire with G3 on Dec 18 if their preconditions read true that morning |
 
 ## v0.4 — History + Trust (tagged Nov 12)
 
@@ -77,3 +79,53 @@ notes as pre-CI. (S18a)
 When this tag fires, the release body is this section — plus whatever the
 Bar milestone has stacked up by then. It cannot fire before `v0.5` does;
 that is a property of git tags, not a preference.
+
+## v1.0.0 — the whole artifact (DRAFTED Dec 16, tag gate G3 Dec 18)
+
+What this is, in one paragraph: a public, self-teaching dashboard of a
+real live server — the scanner, the history, the charts, the course —
+where the machine it runs on stays private by construction. Host facts
+exist only in a gitignored runtime database; every tracked file passes a
+hygiene gate that runs on every push; the screenshots are real pixels of
+a synthetic demo machine, never of the serving one; and the teaching
+copy is re-measured against the tree it describes, because a docs site
+that outlives its claims teaches the wrong lesson.
+
+**What v1.0 adds on top of the Depth milestone** (all hashes live in the
+changelog and the ledger; each was burned as a real commit):
+
+- **A bar a stranger can lean on.** CI runs typecheck, build, the test
+  suite, and the hygiene gate on every push (`1bfebb5`, `d7ab203`), with
+  a README badge whose color was fetched from GitHub's own API before it
+  was claimed (`f687cc2`). `./install.sh` takes a fresh clone to a
+  running app with no sudo (`d89183b`), and the clean-venv path was made
+  real and proven end to end, including the failure mode it routes
+  around (`9975f98`). A CHANGELOG where every cited hash was resolved
+  against the actual history before the file was committed (`ac35fbd`).
+- **The feed learns time and boots.** Signal flow folds into whole-UTC-day
+  medians with the gap-not-zero contract kept a level up (`a03b45d`), and
+  the Changes feed infers reboots from uptime versus the scan gap — an
+  event that an app bounce can never fake, proven by two bounces that
+  correctly claimed nothing (`d1e207f`).
+- **The final sweep.** Deep links into the lessons actually land on the
+  lessons (`db388e4`); the API docs no longer print the opposite of the
+  site's core contract — an OpenAPI quirk that silently deleted null
+  keys from the very examples documenting stated gaps was found by
+  reading the site against its own promise, reproduced against the
+  installed library, fixed with a re-seating pass, and pinned by five new
+  tests that hold every example to its declared schema (`02d9862`).
+
+**The contracts v1.0 ships with**: absence is stated, never zero-filled
+(every null in this API is a sentence, not a bug); measured, not promised
+(every millisecond on the diagrams is a probe that ran); the public tree
+carries no host facts, no secrets, no person names — enforced by a gate,
+not by hope; the test suite is deterministic and runs on every push
+(74 tests); the daily smoke checks (31) run before any deploy.
+
+**What v1.0 deliberately does not claim**: that `v0.5`–`v0.7` fired —
+they remain held behind one recorded owner decision (or a real systemd
+enablement), and the tag chain will not invert to make the table look
+tidy. If G3 reads those holds still true on Dec 18, the release ships
+with this honesty inside it, not stapled on after. The pinned demo the G3
+row promises is the synthetic `anatomy-demo` world the screenshot
+pipeline already builds — pixels of a machine that is not this one.
