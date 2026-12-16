@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Change
 from schemas import Change as ChangeSchema
+from openapi_examples import CHANGES_EXAMPLE_ROWS as EXAMPLE_ROWS
 from typing import List
 
 router = APIRouter(prefix="/api/changes", tags=["changes"])
@@ -12,45 +13,9 @@ router = APIRouter(prefix="/api/changes", tags=["changes"])
 # exactly the axes the Changes feed filters on (S16a). S35 adds the
 # machine kind: a reboot, inferred when uptime falls below the gap
 # since the previous scan. Nothing here is read from the serving host.
-EXAMPLE_ROWS = [
-    {
-        "id": 8891,
-        "timestamp": "2026-01-15T09:29:30.123456",
-        "change_type": "service_started",
-        "entity_type": "service",
-        "entity_id": "port_22",
-        "description": "SSH started on port 22",
-        "old_value": None,
-        "new_value": {
-            "port": 22,
-            "bind": "0.0.0.0",
-            "name": "SSH",
-            "owner": "sshd",
-            "protocol": "tcp",
-            "public": True,
-        },
-    },
-    {
-        "id": 8890,
-        "timestamp": "2026-01-14T22:03:00.123456",
-        "change_type": "module_stopped",
-        "entity_type": "module",
-        "entity_id": "model-server",
-        "description": "Model server is now stopped",
-        "old_value": {"status": "live"},
-        "new_value": {"status": "stopped"},
-    },
-    {
-        "id": 8889,
-        "timestamp": "2026-01-13T04:11:07.123456",
-        "change_type": "machine_rebooted",
-        "entity_type": "machine",
-        "entity_id": "machine",
-        "description": "machine rebooted — uptime reset to 41s",
-        "old_value": {"uptime_days": 26, "scan_age_seconds": 30},
-        "new_value": {"uptime_seconds": 41.3},
-    },
-]
+# S37 — payloads moved to openapi_examples.py: FastAPI's example
+# sanitizer drops null keys, and the service_started row's stated
+# "old_value": null is the shape a fresh start actually ships with.
 
 @router.get(
     "/",

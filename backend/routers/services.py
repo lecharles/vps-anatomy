@@ -4,6 +4,10 @@ from database import get_db
 from models import ServiceState
 from schemas import ServiceState as ServiceStateSchema
 from core import config_citation
+from openapi_examples import (
+    SERVICES_EXAMPLE_ROWS as EXAMPLE_ROWS,
+    SERVICES_HISTORY_EXAMPLE_ROWS,
+)
 from typing import List
 
 router = APIRouter(prefix="/api/services", tags=["services"])
@@ -11,32 +15,10 @@ router = APIRouter(prefix="/api/services", tags=["services"])
 # S26 — synthetic example: two textbook listeners, one public and one
 # loopback-only. The config path is the stock distro location that
 # config_citation() checks — present in the example, proven at runtime.
-EXAMPLE_ROWS = [
-    {
-        "id": 40271,
-        "timestamp": "2026-01-15T09:30:00.123456",
-        "port": 22,
-        "bind": "0.0.0.0",
-        "name": "SSH",
-        "owner": "sshd",
-        "protocol": "tcp",
-        "public": True,
-        "status": "running",
-        "config": "/etc/ssh/sshd_config",
-    },
-    {
-        "id": 40272,
-        "timestamp": "2026-01-15T09:30:00.123456",
-        "port": 8080,
-        "bind": "127.0.0.1",
-        "name": "HTTP app",
-        "owner": "uvicorn",
-        "protocol": "tcp",
-        "public": False,
-        "status": "running",
-        "config": None,
-    },
-]
+# S37 — the payloads moved to openapi_examples.py so the OpenAPI repair
+# re-seats their nulls after FastAPI's example sanitizer drops them, and
+# the history example stopped borrowing a citation that history rows
+# never carry.
 
 @router.get(
     "/",
@@ -84,7 +66,8 @@ def get_latest_services(db: Session = Depends(get_db)):
             "no config citation — that is resolved live per request on "
             "the current-state endpoint only."
         ),
-        "content": {"application/json": {"example": EXAMPLE_ROWS[:1]}},
+        "content": {"application/json": {
+            "example": SERVICES_HISTORY_EXAMPLE_ROWS}},
     }},
 )
 def get_service_history(port: int = None, limit: int = 100, db: Session = Depends(get_db)):

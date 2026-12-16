@@ -6,6 +6,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from routers import machine, services, modules, changes, trends, latency
+from openapi_examples import (
+    HEALTHZ_200_EXAMPLE,
+    HEALTHZ_503_EXAMPLES,
+    repair_openapi,
+)
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 from database import engine, Base, get_db
@@ -91,6 +96,22 @@ app.include_router(changes.router)
 app.include_router(trends.router)
 app.include_router(latency.router)
 
+# S37 — FastAPI 0.143 serializes inline response examples through an
+# encoder that drops keys whose value is None. Every endpoint that
+# documents a stated GAP (config, connect_ms, median_ms, old_value,
+# seconds_since_last_scan) therefore ships a docs example missing
+# exactly the key that proves the contract — while the live JSON
+# always includes it. Re-seat the originals after the schema builds;
+# details in openapi_examples.py.
+_build_openapi = app.openapi
+
+
+def openapi_with_gaps():
+    return repair_openapi(_build_openapi())
+
+
+app.openapi = openapi_with_gaps
+
 # Themed API reference (Swagger UI + the site's token system).
 @app.get("/docs", include_in_schema=False)
 async def themed_docs():
@@ -115,11 +136,8 @@ HEALTHY_MAX_AGE_S = 120
     responses={
         200: {
             "description": "The scan loop is writing.",
-            "content": {"application/json": {"example": {
-                "status": "ok",
-                "version": "0.4.0",
-                "seconds_since_last_scan": 12.3,
-            }}},
+            "content": {"application/json": {
+                "example": HEALTHZ_200_EXAMPLE}},
         },
         503: {
             "description": (
@@ -127,14 +145,8 @@ HEALTHY_MAX_AGE_S = 120
                 "answers on a database the scanner has never written — "
                 "the age is null there because no scan exists to age."
             ),
-            "content": {"application/json": {"examples": {
-                "stale": {"value": {
-                    "status": "stale", "seconds_since_last_scan": 412.7,
-                }},
-                "no-scans": {"value": {
-                    "status": "no-scans", "seconds_since_last_scan": None,
-                }},
-            }}},
+            "content": {"application/json": {
+                "examples": HEALTHZ_503_EXAMPLES}},
         },
     },
 )

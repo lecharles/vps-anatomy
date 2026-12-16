@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import ModuleState
 from schemas import ModuleHour, ModuleState as ModuleStateSchema
-from typing import List
+from typing import List, Optional
 
 router = APIRouter(prefix="/api/modules", tags=["modules"])
 
@@ -56,10 +56,15 @@ def get_latest_modules(db: Session = Depends(get_db)):
 
 @router.get(
     "/{module_id}",
-    response_model=ModuleStateSchema,
+    response_model=Optional[ModuleStateSchema],
     summary="One resident's latest state",
     responses={200: {
-        "description": "The newest row for this resident.",
+        "description": (
+            "The newest row for this resident — or null when the "
+            "scanner has never written one: an unknown id is a stated "
+            "absence, answered 200 with no body value, never a 404 "
+            "guess and never a row that was not recorded."
+        ),
         "content": {"application/json": {"example": EXAMPLE_ROWS[0]}},
     }},
 )

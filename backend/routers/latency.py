@@ -14,6 +14,10 @@ from database import get_db
 from models import LatencySample
 from schemas import LatencyReading as LatencyReadingSchema
 from schemas import LatencyDaily
+from openapi_examples import (
+    LATENCY_EXAMPLE_ROWS as EXAMPLE_ROWS,
+    LATENCY_DAILY_EXAMPLES,
+)
 from typing import List
 from datetime import datetime, timedelta
 import statistics
@@ -23,14 +27,8 @@ router = APIRouter(prefix="/api/latency", tags=["latency"])
 # S26 — synthetic block: three answered hops and one stated gap. The
 # null `connect_ms` with ok=false is the contract in row form — a port
 # that answered nothing reads as absent timing, never a fake zero.
-EXAMPLE_ROWS = [
-    {"timestamp": "2026-01-15T09:30:00.123456", "port": 22,
-     "connect_ms": 0.18, "ok": True, "probes": 3, "hits": 3},
-    {"timestamp": "2026-01-15T09:30:00.123456", "port": 8080,
-     "connect_ms": 0.24, "ok": True, "probes": 3, "hits": 3},
-    {"timestamp": "2026-01-15T09:30:00.123456", "port": 11434,
-     "connect_ms": None, "ok": False, "probes": 3, "hits": 0},
-]
+# S37 — payloads moved to openapi_examples.py so the nulls survive the
+# OpenAPI sanitizer and actually reach the page that documents them.
 
 
 @router.get("/", response_model=List[LatencyReadingSchema],
@@ -90,14 +88,9 @@ def get_latency_history(port: int = None, limit: int = 200,
                     "up. Days with no rows at all are absent, not "
                     "zero-filled."
                 ),
-                "content": {"application/json": {"example": [
-                    {"day": "2026-01-15", "median_ms": 0.21,
-                     "scans": 690, "ports": 3, "samples": 2070,
-                     "answered": 1380},
-                    {"day": "2026-01-14", "median_ms": None,
-                     "scans": 700, "ports": 3, "samples": 2100,
-                     "answered": 0},
-                ]}},
+                "content": {"application/json": {
+                    "example": LATENCY_DAILY_EXAMPLES,
+                }},
             }},
 )
 def get_latency_daily(days: int = 2, db: Session = Depends(get_db)):

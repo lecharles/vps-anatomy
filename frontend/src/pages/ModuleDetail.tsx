@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useApi } from '../hooks/useApi'
 import { MODULE_INFO } from './Modules'
 
@@ -80,14 +80,30 @@ function MiniSpark({ buckets }: { buckets: ModuleHour[] }) {
 
 export default function ModuleDetail() {
   const { moduleId } = useParams()
-  const { data: mod } = useApi<Module>(`/api/modules/${moduleId}`, 15000)
+  const { data: mod, loaded } = useApi<Module>(`/api/modules/${moduleId}`, 15000)
   // The record changes once an hour, not every 15s — poll it slowly.
   const { data: spark, error: sparkError } = useApi<ModuleHour[]>(
     `/api/modules/${moduleId}/sparkline?hours=24`, 60000)
   const info = MODULE_INFO[moduleId ?? '']
 
-  if (!mod) return <div className="page-head"><h1>Loading…</h1></div>
-  if (mod.status === undefined && !info) return <div className="page-head"><h1>Unknown module</h1></div>
+  // S37 — the detail endpoint answers null for a resident the scanner
+  // has never written (the old response_model turned that into a 500).
+  // Loading, absence, and presence are now three different sentences;
+  // only the first one waits, and none of them guesses.
+  if (!mod) {
+    if (!loaded) return <div className="page-head"><h1>Loading…</h1></div>
+    return (
+      <div>
+        <div className="page-head">
+          <h1>Unknown module</h1>
+          <p className="sub">The scanner has never recorded a resident
+            named <span className="kbd">{moduleId}</span> — this is a
+            stated absence, not a row invented to fill it.</p>
+        </div>
+        <p className="seealso"><Link to="/modules">All residents</Link></p>
+      </div>
+    )
+  }
 
   return (
     <div>
