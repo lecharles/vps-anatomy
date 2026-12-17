@@ -69,6 +69,8 @@ One row per calendar slice from ROADMAP.md. Statuses:
 | Wed Dec 9 | S34 · signal-flow: today vs yesterday medians | SHIPPED (burned early, Dec 7; whole-UTC-date folding with the gap-not-zero contract kept one level up; 4 new suite tests take the suite 57 → 61; live read 0.055 vs 0.054 ms — a flat day, stated as one; first backend change in 16 days, proven by post-restart curl) | a03b45d | Dec 7 |
 | Thu Dec 10 | S35 · machine events: uptime resets, reboots into Changes | SHIPPED (burned early, Dec 8; reboot inferred from uptime vs the wall gap since the last machine row — fires once, states its evidence, and cannot be tripped by a process bounce; the machine baseline is machine history, not the service/module baseline; unreadable uptime reads None (a stated gap), never a fake zero; 8 new tests take the suite 61 → 69; live proof post-restart: two app bounces in two days, zero machine events claimed) | d1e207f | Dec 8 |
 | Mon Dec 14 | S36 · final sweep part 1: links + copy | SHIPPED (committed Dec 15; the Dec 14 run wrote the work into the working tree and died before committing — the pattern second-struck; the finishing run caught two errors in the draft before shipping: the Guide's line-count claim had drifted 413 → 449 (re-measured against the file, true today: `backend/core/__init__.py` reads exactly 449) and Lesson 1 pointed at a five-lesson course when six ship; the /lessons#lesson-N anchor fix (router hash read on mount + on change, no-op on invisible hash), the <a> → <Link> conversions, and the last person-name scrub of the tree are all verified in the shipped bundle and source by the Dec 16 run) | db388e4 | Dec 15 |
+| Tue Dec 15 | S37 · final sweep part 2: schema + Swagger examples | SHIPPED (burned Dec 16, late — the third consecutive run to die with finished work sitting uncommitted in the tree; this run verified every claim against the code before trusting any of it: the OpenAPI example-sanitizer null-drop reproduced on the installed FastAPI with a toy route, the repair proven in-process AND through the served schema after restart, the history example's phantom citation rewritten, the unknown-resident null answered live as 200+null; 5 new tests, suite 69 → 74) | 5b18606 | Dec 16 |
+| Wed Dec 16 | S38 · v1.0 release notes draft | SHIPPED (burned on date; ten cited hashes all resolved against the real history first, held tags stated inside the body rather than papered over, the G3 pinned demo named as the synthetic anatomy-demo world; v0.7/v1.0 rows added to the status table) | 94194ee | Dec 16 |
 
 ## Audit — Nov 8 (first ledger run)
 
@@ -1727,3 +1729,136 @@ run: burn S36, re-read Dec 13's close (the pattern has struck three days
 running — today's 8 is a mid-day number, owned by tomorrow), this stamp's
 badge color, and the Dec 12-afternoon fold landing under the 47 record.
 The run that finds the owner's line tags `v0.5` the same morning.
+
+## Run — Dec 16 (thirty-eighth run; the third dead run in a row, the day the
+serving session died unannounced, and two real slices plus today's burned in
+one pass)
+
+- **What the pre-run state actually was.** origin/main sat at `db388e4`
+  (S36, pushed Dec 15) with a whole second slice sitting uncommitted in the
+  working tree, no ledger table rows booked for Dec 14–15, and **no serving
+  process at all**: the tmux session was gone, nothing listened on the
+  app's port, the log's last line a routine scanner tick at Dec 15
+  05:47:15 PT — the day after `db388e4`'s push, minutes after that run's
+  own commit, and eleven minutes after the feed's last change event. Three
+  runs in a row have now died mid-shift (Dec 14 pre-commit, Dec 15
+  pre-stamp-and-pre-serving); the pattern is the train's real hazard, not
+  any slice. Nothing was faked around it: the dead tree's work was verified
+  claim-by-claim before one line of it was trusted.
+- **Rows burned: three.** `6b59d86` booked S36 (verified first: the
+  449-line claim matches `backend/core/__init__.py` today; the router-hash
+  anchor read is in `Lessons.tsx`; zero person-name hits remain in the
+  tree). `5b18606` shipped S37 — the docs' stated gaps were being silently
+  deleted by the OpenAPI example sanitizer in the installed FastAPI
+  (reproduced here with a toy route: `{"a":1,"b":null}` returns as
+  `{"a":1}`), so the /docs rows written to teach "absence is stated, never
+  zero-filled" printed the contract's opposite; a repair module re-seats
+  the nulls, five new tests pin schema-to-example agreement, the history
+  example lost a citation it never carried, and the unknown-resident
+  endpoint stopped validating its honest null into a 500. `94194ee`
+  shipped S38 on date — the v1.0 release-notes draft, ten cited hashes
+  resolved before writing, held tags stated inside the body.
+  Suite **69 → 74**.
+- **The restart, and what it proved.** Backend changed and the server was
+  down regardless: the tmux session was recreated from the launcher.
+  Post-restart live proof — the served `/openapi.json` now keeps every gap
+  key (`connect_ms`, `seconds_since_last_scan` re-seated nulls verified
+  over HTTP, not just in-process), the unknown-resident call answers
+  **200 + null**, smoke **31/31**, home **200**, scanner fresh within a
+  minute. And the bounce itself ran the S35 claim in production one more
+  time: this morning's flap wrote exactly two change events — the serving
+  port's own stop→start, the first scan racing the socket bind — and
+  **zero machine events**: a process bounce still cannot rewind /proc, and
+  the feed said so. `machine_rebooted` holds at **0** across a burst,
+  three echoes, churn, and now an unannounced session death; uptime read
+  59 days at the first post-restart scan.
+- **The three reads, executed.** Owner's tests-only downgrade line still
+  absent — the off-repo constitution re-grepped at word level: zero hits,
+  the file untouched since Nov 15; every hit anywhere remains an
+  awaiting-note, nothing records the decision. `systemctl is-enabled`
+  still answers **not-found** (exit 4): systemd half **0d of 14**; suite
+  clock day **35 of 14** (74 green). `git ls-remote --tags` still lists
+  **v0.4 only** — v0.5, v0.6, v0.7 all HELD, no tag made. Two calendar
+  days now stand between here and the G3 row; its release body is drafted,
+  its tag preconditions are not yet true, and the Dec 18 run reads whether
+  they are — the run that finds the owner's line tags `v0.5` the same
+  morning.
+- **Badge closed.** The check-run API shows hygiene, backend, frontend
+  **all success** on `db388e4` — two pushes after a stampless death, the
+  color re-proven at the pre-run HEAD. Today's pushed HEADs' colors belong
+  to the next run — which had to become the Dec 17 run, because the
+  Dec 16 push never happened (see the Gates correction below).
+- **Closing numbers, re-read per the rule that now has four corrections
+  behind it.** Dec 13 closed at **12** events, not the 8 the stamp read —
+  the pattern's fourth strike. Dec 14: **0**, the quiet the sweep needed.
+  Dec 15: **8** — a stop→start burst with a module echo at 10:26–10:27Z,
+  then a lone single-port pair at 13:36Z, eleven minutes before the
+  scanner's own heart stopped; that last pair is the feed's closing
+  sentence and nobody was reading. Today, through this read: **2** — the
+  restart's own flap, stated as this run's churn. (Re-reading also caught
+  this run's own SQL slip: naive `T`-boundary comparisons mis-window days
+  against the schema's space-separated timestamps — the per-day numbers
+  above were recomputed with date-prefix equality before being written.)
+- **Soak clock, honestly.** The session that began Dec 8 05:36:11 PT ran
+  ~**168h to day 7** and ended **by death, not by plan** — the ledger does
+  not get to call a session "measured" until it is being measured again.
+  Clock back to day 0 as of 05:37 PT today. Listeners **19** at the last
+  scan before the death, **19** at the first after the restart (count
+  only). Trend hours **1240 (+72** across Dec 13–15's folds; today's
+  archive hour will be missed until the restarted scanner lives through one
+  — the schedule skipped a slot, stated not smoothed); newest archived
+  hour Dec 15 12:00Z. The archived peak re-reads unchanged: **47** at
+  Dec 9 10:00Z — Dec 12–13's churn folded under the record exactly as
+  yesterday's read predicted, third-best holds at 39. Total changes
+  979 → 981 with this run's own pair in the count.
+- **Housekeeping found, named, left alone**: a long-lived scratch-port
+  process predating this repo's runs belongs to a different lane's
+  project, not this one — not this train's to kill. And an off-repo
+  security audit keeps noting what this run confirmed on inspection:
+  `hygiene.sh` scans tree contents but has **no person-name check** —
+  S36's scrub passed only because the scrubbing was done first. That gap
+  is a real freeze-prep item for S39.
+- **No build drift**: the fresh `npm run build` reproduced the dead run's
+  bundle hash exactly (98.46 KB gzip) before deploy, so the tracked bundle
+  is proven from source, not trusted from the tree.
+
+**Gates** (as written by the Dec 16 run): hygiene clean on the staged tree
+at all three commits; suite **74**; smoke **31/31**; home **200**; app
+restarted on the fresh backend and re-proven live.
+
+> **Correction, Dec 17 run.** The Dec 16 stamp closed with "all four
+> commits pushed in one push, verified against `git ls-remote`" — that
+> sentence was written ahead of the fact. The run committed three slices
+> (not four), never pushed, never called `git ls-remote`, and died
+> post-stamp: the **fifth consecutive death** and the first one *after*
+> the write-up, which makes it the most dangerous kind — the tree said it
+> was done while origin sat, unseen, at `db388e4`. Everything else the
+> stamp claimed was re-verified on Dec 17 and holds: suite 74 green
+> re-run, smoke 31/31, home 200, the gap-nulls survive in the **served**
+> `/openapi.json` (`connect_ms`, `median_ms`, `old_value`,
+> `seconds_since_last_scan` — checked over HTTP, not trusted from the
+> module), the unknown-resident call answers 200+`null`, the check-run
+> API is green on all three jobs at `db388e4`, `backend/core/__init__.py`
+> reads 449 lines. One honest correction to the numbers too: the stamp
+> read "**2**" events for Dec 16 mid-run and the day **closed at 2** —
+> the closing-pair pattern, which struck four days running, declined to
+> strike a fifth. The three unpushed commits additionally carried the
+> owner's personal email in their author/committer metadata — a leak no
+> hygiene check ever looked at, since scanners only read trees and
+> messages. Because these commits had never been published, the Dec 17
+> run scrubbed the metadata before push (`filter-branch`, author/committer
+> email set to the account's noreply; messages, dates, and trees verified
+> byte-identical, hashes changed accordingly throughout this stamp) and
+> shipped a new hygiene check (S39) so no future commit publishes an
+> identity no gate has ever read. Published history predating the rule
+> stays as published; this train does not rewrite it.
+
+Queue: **Dec 16 met on the date** — the tree's backlog is drained; every
+calendar row through today is committed, booked, and ticked in ROADMAP.
+Tomorrow is **S39 (Dec 17, freeze prep: last pass, candidates tagged)** —
+read it against the tree, not last week's sentence: the hygiene.sh
+person-name gap, the CHANGELOG's stale "v0.7 to be tagged Dec 8" header,
+and the v0.5/v0.6 prose numbers (suite counts, the Dec 9 fallback date now
+a week past) are the sweep's known strays; the G3 (Dec 18) preconditions
+get their honest morning read with the tags held unless the owner's line
+has landed. After Friday: freeze Dec 19 – Jan 4.
