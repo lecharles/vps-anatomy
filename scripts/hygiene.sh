@@ -45,5 +45,34 @@ if git grep --cached -inE '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}' -- '*.md' '*.p
   report "email address in tracked files"
 fi
 
+# 5. Person identity: names (out-of-repo denylist) and commit metadata.
+#    The denylist lives OUTSIDE this repo on purpose — a name scanner must
+#    not itself commit the names it scans for. CI has no denylist and runs
+#    the metadata checks that need no names; local runs gate on names too.
+#    (S39: the leak this closes is real — author/committer emails carried
+#    a personal address through dozens of commits while every check above
+#    only ever read trees and messages. Metadata is published history too.)
+NAME_DENYLIST="${HYGIENE_NAME_DENYLIST:-$HOME/.vps-anatomy/name-denylist.txt}"
+if [ -f "$NAME_DENYLIST" ]; then
+  if git grep --cached -inI -E -f "$NAME_DENYLIST" 2>/dev/null | grep -v 'scripts/hygiene'; then
+    report "person name from the denylist in the tracked tree"
+  fi
+  if git rev-parse --verify -q origin/main >/dev/null; then
+    if git log origin/main..HEAD --format='%B%n%an%n%cn' 2>/dev/null | grep -inE -f "$NAME_DENYLIST"; then
+      report "person name in unpushed commit messages or identities"
+    fi
+  fi
+else
+  echo "hygiene: name-denylist checks skipped (no denylist here)" >&2
+fi
+
+# 5b. Commit metadata, name-independent: unpushed commits must not publish
+#     a name-shaped address at a free mail provider (first.last@ style).
+if git rev-parse --verify -q origin/main >/dev/null; then
+  BADMAIL=$(git log origin/main..HEAD --format='%ae%n%ce' \
+    | grep -icE '^[A-Za-z]+\.[A-Za-z]+@(gmail|googlemail|yahoo|outlook|live|hotmail|proton(mail)?)\.' || true)
+  [ "${BADMAIL:-0}" -gt 0 ] && report "name-shaped free-provider email in commit metadata (${BADMAIL} field(s))"
+fi
+
 if [ "$fail" -eq 0 ]; then echo "hygiene: clean"; fi
 exit $fail

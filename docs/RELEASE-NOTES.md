@@ -13,6 +13,22 @@ claims a release that `git tag` does not show.
 | v0.7 | DRAFT — Bar-up-to-now; gate read Dec 8 found it held behind the same two decisions |
 | v1.0 | **DRAFTED Dec 16** — the body below is written; the tag, the release, and the pinned demo fire with G3 on Dec 18 if their preconditions read true that morning |
 
+### Candidates pinned Dec 17 (S39 — freeze prep; pinned is not tagged)
+
+If a held gate ever turns true, these are the commits each tag would
+point at, resolved against the real history (the S20a rule):
+
+| Tag | Candidate | What fixes it there |
+|-----|-----------|-------------------|
+| v0.5 | `ee05b1b` | The commit `v0.4` already peels to — Trust's code scope finished inside v0.4, so this tag would add elapsed time, not new commits; that is stated rather than dressed up |
+| v0.6 | `b2558e4` | The last commit of the Depth era (Nov 29), one before the first Bar burn |
+| v0.7 | the commit this file is read in | The last Bar-era burn, freeze prep included |
+| v1.0.0 | G3's morning HEAD | Recorded in the ledger's Dec 17 stamp; re-resolved if anything lands before the gate |
+
+Pinning a candidate is bookkeeping, not a release: `git tag` still shows
+exactly one tag, `v0.4`, and nothing here fires a tag that the
+preconditions have not earned.
+
 ## v0.4 — History + Trust (tagged Nov 12)
 
 The scanner's SQLite history became charts: hourly rollups behind
@@ -25,7 +41,8 @@ describing a remembered server and started describing the live one.
 ## v0.5 — Trust (DRAFT, held)
 
 Everything the code owes for this tag already exists: the regression suite
-(57 tests, deterministic, born Nov 11), `/healthz`, log rotation, and a
+(74 tests today, deterministic, born Nov 11 — it has only grown since the
+era this tag covers), `/healthz`, log rotation, and a
 systemd unit file on disk. The held part is not code — it is time. The
 checkpoint asks for two weeks of *systemd + tests* holding; the test half
 turned true on Nov 25 (day 14 of 14), the systemd half never started
@@ -113,7 +130,7 @@ changelog and the ledger; each was burned as a real commit):
   keys from the very examples documenting stated gaps was found by
   reading the site against its own promise, reproduced against the
   installed library, fixed with a re-seating pass, and pinned by five new
-  tests that hold every example to its declared schema (`02d9862`).
+  tests that hold every example to its declared schema (`5b18606`).
 
 **The contracts v1.0 ships with**: absence is stated, never zero-filled
 (every null in this API is a sentence, not a bug); measured, not promised

@@ -7,13 +7,16 @@ landed on `main`, not when the calendar asked for it.
 This file is generated from the commit history at each milestone; if a row
 here and the log disagree, the log wins and this file has a bug.
 
-## Unreleased — work since `v0.4` (v0.7 to be tagged Dec 8)
+## Unreleased — work since `v0.4` (v0.5–v0.7 held: no recorded owner
+decision and no systemd enablement yet; candidate commits are pinned in
+the release notes, pinned is not tagged)
 
-Two tags are held (`v0.5`, `v0.6`): their gates wait on a soak decision the
-owner records, not on code. That hold is stated here rather than skipped —
+Three tags are held (`v0.5`, `v0.6`, `v0.7`): their gates wait on a soak
+decision the owner records, not on code. That hold is stated here rather
+than skipped —
 the changelog should read the same as the tags do.
 
-### Bar: proof the artifact can be judged by strangers — Dec 1–5
+### Bar: proof the artifact can be judged by strangers — Dec 1–17
 
 - CI hygiene gate on every push/PR — `d7ab203`
 - CI status badge in the README, backed by live check-runs — `f687cc2`
@@ -23,6 +26,21 @@ the changelog should read the same as the tags do.
 - Clean-venv install path made real (stdlib venv → user-level uv fallback),
   day-zero boot and 31/31 smoke verified from a fresh clone — `9975f98`
 - This changelog — the commit you are reading it in
+- Day-folded latency medians: `/api/latency/daily` gives Signal Flow a
+  today-vs-yesterday number, gaps stated not zero-filled — `a03b45d`
+- Reboot events inferred from uptime versus the scan gap — a bounce can't
+  fake one, and the live feed has never claimed one falsely — `d1e207f`
+- Lesson deep links land (router-hash scroll), copy re-measured against
+  the tree, the last personal names leave it — `db388e4`
+- The Swagger gap-rows fixed: an OpenAPI sanitizer was deleting the null
+  keys that documented stated absence, so the docs printed the opposite
+  of the contract; re-seated, pinned by schema-agreement tests — `5b18606`
+- v1.0 release notes drafted two days before their gate, every cited hash
+  resolved against the log first — `94194ee`
+- Freeze prep: the hygiene gate starts reading commit metadata (the leak
+  it closes was in every new commit), names scan from an out-of-repo
+  denylist, and the held tags get pinned candidate commits — the commit
+  you are reading it in
 
 ### Depth: the course cites live data — Nov 12–25
 
